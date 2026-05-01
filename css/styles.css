@@ -443,6 +443,157 @@ ul{ list-style:none }
 }
 
 /* =================================================================
+   CINEMATIC · sticky-pinned scroll moment, image parallaxes
+   ================================================================= */
+.cinematic{
+  position:relative;
+  height:280vh;             /* scroll runway for the pin */
+  background:var(--bg-deep);
+}
+.cinematic-stage{
+  position:sticky; top:0;
+  height:100vh;
+  overflow:hidden;
+  isolation:isolate;
+}
+.cinematic-bg{
+  position:absolute; inset:0;
+  z-index:0;
+  overflow:hidden;
+}
+.cinematic-bg img{
+  width:110%; height:120%;
+  object-fit:cover; object-position:center 60%;
+  transform:translateY(-10%) scale(1.08);
+  /* Heavy atmospheric treatment so the reused hero image becomes texture, not scene */
+  filter:blur(14px) brightness(.42) saturate(1.15) contrast(1.1);
+  will-change:transform;
+}
+.cinematic-stage::before{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 50%, rgba(26,22,18,.35) 0%, rgba(14,10,8,.65) 65%, rgba(14,10,8,.95) 100%),
+    linear-gradient(180deg, rgba(14,10,8,.7) 0%, transparent 25%, transparent 75%, rgba(14,10,8,.85) 100%);
+  pointer-events:none;
+}
+/* Subtle gold light beam crossing the cinematic stage */
+.cinematic-stage::after{
+  content:""; position:absolute; top:-20%; left:30%; width:60%; height:140%; z-index:1;
+  background:linear-gradient(115deg, transparent 35%, rgba(201,169,108,.08) 50%, transparent 65%);
+  pointer-events:none;
+  filter:blur(20px);
+}
+.cinematic-grain{
+  position:absolute; inset:0; z-index:2;
+  pointer-events:none;
+  opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.cinematic-meta{
+  position:absolute; z-index:3;
+  font-size:.7rem; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--gold);
+  font-weight:500;
+  padding:24px 32px;
+}
+.cinematic-meta--tl{ top:0; left:0 }
+.cinematic-meta--tr{ top:0; right:0 }
+.cinematic-meta--bl{ bottom:0; left:0 }
+.cinematic-meta--br{ bottom:0; right:0 }
+
+.cinematic-pin{
+  position:relative; z-index:3;
+  height:100%;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  padding:0 var(--pad-x);
+}
+.cinematic-tag{
+  display:inline-block;
+  font-size:.74rem; letter-spacing:.42em; text-transform:uppercase;
+  color:var(--gold);
+  font-weight:600;
+  padding:8px 24px;
+  border:1px solid rgba(201,169,108,.55);
+  margin-bottom:32px;
+}
+.cinematic-headline{
+  font-family:var(--font-display);
+  font-weight:300;
+  font-size:clamp(3.2rem, 9vw, 9rem);
+  line-height:.95;
+  letter-spacing:-.02em;
+  color:var(--cream);
+  margin-bottom:32px;
+}
+.cinematic-headline .line{
+  display:block; overflow:hidden;
+}
+.cinematic-headline .line span{
+  display:inline-block;
+}
+.cinematic-headline em{
+  font-style:italic;
+  color:var(--gold);
+  font-weight:400;
+}
+.cinematic-text{
+  max-width:520px;
+  font-size:clamp(1rem, 1.3vw, 1.15rem);
+  line-height:1.7;
+  color:rgba(232,220,196,.78);
+}
+@media (max-width:780px){
+  .cinematic{ height:200vh }
+  .cinematic-meta{ font-size:.62rem; padding:16px 20px; letter-spacing:.22em }
+  .cinematic-headline{ font-size:clamp(2.6rem, 14vw, 5rem) }
+}
+
+/* =================================================================
+   3D card tilt — interactive luxury polish
+   ================================================================= */
+.tilt{
+  transform-style:preserve-3d;
+  transition:transform .6s var(--ease);
+  will-change:transform;
+}
+.tilt-inner{
+  transform-style:preserve-3d;
+  transform:translateZ(0);
+}
+.tilt-shine{
+  position:absolute; inset:0;
+  background:radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(201,169,108,.18), transparent 40%);
+  opacity:0;
+  transition:opacity .4s var(--ease);
+  pointer-events:none;
+  mix-blend-mode:soft-light;
+}
+.tilt:hover .tilt-shine{ opacity:1 }
+
+/* =================================================================
+   Word-stagger title reveals (set by JS via SplitText-ish)
+   ================================================================= */
+.split-line{ overflow:hidden; display:block }
+.split-line > span{
+  display:inline-block;
+  transform:translateY(110%);
+}
+.split-line.in > span{
+  animation:wordRise .9s var(--ease-out) forwards;
+}
+
+@keyframes wordRise{
+  to{ transform:translateY(0) }
+}
+
+/* =================================================================
+   Magnetic hero CTAs — already inside the artwork; keep subtle hover bloom
+   ================================================================= */
+.hz{ transition:background .35s var(--ease), box-shadow .45s var(--ease), transform .45s var(--ease) }
+
+/* =================================================================
    HERITAGE · the deeper Kamer story
    ================================================================= */
 .heritage{

@@ -219,6 +219,184 @@
     });
   }
 
+  // -------------------- Lenis smooth scroll --------------------
+  // Lenis is loaded via CDN. Wait for it and gsap to be available before
+  // wiring up scroll-driven effects. Reduced-motion users skip the lot.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function whenReady(cb){
+    if (window.Lenis && window.gsap && window.ScrollTrigger){ cb(); return; }
+    let tries = 0;
+    const t = setInterval(() => {
+      if (window.Lenis && window.gsap && window.ScrollTrigger){
+        clearInterval(t); cb();
+      } else if (++tries > 60){ clearInterval(t); cb(); /* fall back without libs */ }
+    }, 80);
+  }
+
+  whenReady(() => {
+    if (reduced) return;
+    if (!window.Lenis || !window.gsap || !window.ScrollTrigger) return;
+
+    const Lenis = window.Lenis;
+    const gsap  = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Smooth scroll
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      smoothTouch: false
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // -------------------- Hero scroll-tied zoom + lift -------------
+    const heroFull = document.querySelector('.hero-full');
+    const heroArt  = document.querySelector('.hero-art');
+    if (heroFull && heroArt){
+      gsap.to(heroArt, {
+        scale: 1.12,
+        y: '-6%',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroFull,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6
+        }
+      });
+    }
+
+    // -------------------- Cinematic parallax bg --------------------
+    const cineBg = document.querySelector('.cinematic-bg img');
+    const cineStage = document.querySelector('.cinematic');
+    if (cineBg && cineStage){
+      gsap.fromTo(cineBg,
+        { yPercent: -10, scale: 1.12 },
+        {
+          yPercent: 4,
+          scale: 1.02,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: cineStage,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.8
+          }
+        }
+      );
+      // Headline rise on enter
+      const cineLines = $$('.cinematic-headline .line span');
+      if (cineLines.length){
+        gsap.set(cineLines, { yPercent: 110 });
+        ScrollTrigger.create({
+          trigger: '.cinematic-pin',
+          start: 'top 70%',
+          onEnter: () => gsap.to(cineLines, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.12 })
+        });
+      }
+    }
+
+    // -------------------- Heritage stat counters -------------------
+    const stats = $$('.heritage-stat-num');
+    stats.forEach(el => {
+      const text = el.innerText.trim();
+      const m = text.match(/^([\d.]+)/);
+      if (!m) return;
+      const finalText = el.innerHTML;
+      const target = parseFloat(m[1].replace('.', ''));
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => {
+          const obj = { v: 0 };
+          gsap.to(obj, {
+            v: target,
+            duration: 1.6,
+            ease: 'power3.out',
+            onUpdate: () => {
+              const n = Math.round(obj.v);
+              const formatted = target >= 1000
+                ? n.toLocaleString('de-DE')
+                : String(n);
+              // keep the suffix (e.g. "+", "k") rendered after the number
+              el.innerHTML = finalText.replace(/^([\d.]+)/, formatted);
+            }
+          });
+        }
+      });
+    });
+
+    // -------------------- Section title word-stagger reveal --------
+    $$('.section-title').forEach(t => {
+      // Skip if already split
+      if (t.dataset.split) return;
+      t.dataset.split = '1';
+      // Wrap each text node into a .split-line span
+      const html = t.innerHTML;
+      // Replace <br /> with line break markers and split text nodes by <br>
+      const lines = html.split(/<br\s*\/?>/i);
+      t.innerHTML = lines.map(line => `<span class="split-line"><span>${line.trim()}</span></span>`).join('');
+      ScrollTrigger.create({
+        trigger: t,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => {
+          $$('.split-line', t).forEach((sl, i) => setTimeout(() => sl.classList.add('in'), i * 120));
+        }
+      });
+    });
+
+    // -------------------- 3D card tilt for Voices + Process --------
+    const tiltCards = [...$$('.voice'), ...$$('.process-step')];
+    tiltCards.forEach(card => {
+      card.classList.add('tilt');
+      const shine = document.createElement('div');
+      shine.className = 'tilt-shine';
+      card.appendChild(shine);
+      let rect;
+      const onEnter = () => { rect = card.getBoundingClientRect(); };
+      const onMove = (e) => {
+        if (!rect) rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (py - 0.5) * -6;
+        const ry = (px - 0.5) * 8;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+        shine.style.setProperty('--mx', `${px * 100}%`);
+        shine.style.setProperty('--my', `${py * 100}%`);
+      };
+      const onLeave = () => {
+        rect = null;
+        card.style.transform = '';
+      };
+      card.addEventListener('mouseenter', onEnter);
+      card.addEventListener('mousemove', onMove);
+      card.addEventListener('mouseleave', onLeave);
+    });
+
+    // -------------------- Magnetic effect on key buttons -----------
+    const magneticTargets = $$('[data-modal-open], .btn-gold, .btn-bordered:not(.hz)');
+    magneticTargets.forEach(btn => {
+      let r;
+      btn.addEventListener('mouseenter', () => { r = btn.getBoundingClientRect(); });
+      btn.addEventListener('mousemove', (e) => {
+        if (!r) r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2;
+        const y = e.clientY - r.top - r.height / 2;
+        gsap.to(btn, { x: x * 0.18, y: y * 0.18, duration: 0.5, ease: 'power3.out' });
+      });
+      btn.addEventListener('mouseleave', () => {
+        r = null;
+        gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' });
+      });
+    });
+  });
+
   // -------------------- Topbar shadow on scroll ---------------
   const topbar = $('.topbar');
   if (topbar) {
