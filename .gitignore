@@ -9,3 +9,5 @@ _debug*
 .env
 .env.local
 .env.*.local
+
+.vercel
