@@ -575,14 +575,17 @@ ul{ list-style:none }
 /* =================================================================
    CINEMATIC · sticky-pinned scroll moment, image parallaxes
    ================================================================= */
+/* Sticky-Pin entfernt — die Release-Zone (Pin slid oben raus, parent.bg-deep
+   zeigte sich als schwarzer Balken) hat die Sektion sabotiert. Jetzt einfach
+   ein 100vh-Vollbild ohne Sticky-Mechanik. */
 .cinematic{
   position:relative;
-  height:160vh;             /* shorter scroll runway — was 280vh felt empty */
+  height:100vh;
   background:var(--bg-deep);
 }
 .cinematic-stage{
-  position:sticky; top:0;
-  height:100vh;
+  position:relative;
+  height:100%;
   overflow:hidden;
   isolation:isolate;
 }
@@ -675,7 +678,7 @@ ul{ list-style:none }
   color:rgba(232,220,196,.78);
 }
 @media (max-width:780px){
-  .cinematic{ height:130vh }
+  .cinematic{ height:100vh }
   .cinematic-meta{ font-size:.62rem; padding:16px 20px; letter-spacing:.22em }
   .cinematic-headline{ font-size:clamp(2.6rem, 14vw, 5rem) }
 }
