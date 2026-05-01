@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.vercel/
+*.log
+*.tmp
+_shot*.png
+_shot*.mjs
+_debug*
+.env
+.env.local
+.env.*.local

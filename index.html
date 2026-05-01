@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1612" />
+  <title>Juwelier Lemi · Mainz · Römerpassage — Luxusuhren, Trauringe & Schmuck</title>
+  <meta name="description" content="Juwelier Lemi in der Römerpassage Mainz — exklusive Luxusuhren, 1.500+ Trauringe, Sonderanfertigung in 7–10 Tagen, Goldankauf mit Vertrag. Familienunternehmen, Goldschmiedemeister seit 30+ Jahren." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css?v=1" />
+</head>
+<body>
+
+<!-- ================================================================
+     HERO · Full nanobanana artwork with interactive overlay
+     ================================================================ -->
+<section class="hero-full" id="top" aria-label="Juwelier Lemi — Hero">
+ <div class="hero-stage">
+  <img class="hero-art" src="img/hero.jpg" alt="Juwelier Lemi · Exklusive Luxusuhren in der Römerpassage Mainz" />
+
+  <!-- Click zones positioned over the buttons/links inside the artwork.
+       data-* values are %s relative to the IMAGE (1536×1024 source).
+       JS recalculates them to the rendered stage on each resize so they stay aligned
+       even when object-fit:cover scales the image differently than the container. -->
+  <div class="hero-hotzones" aria-hidden="false">
+    <!-- Top bar -->
+    <a class="hz" href="tel:+4961316388710" aria-label="Anrufen 06131 638871"
+       data-x="64.5" data-y="3" data-w="13" data-h="6.5"></a>
+    <button class="hz" type="button" data-modal-open data-topic="Termin vereinbaren" aria-label="Termin vereinbaren"
+       data-x="78" data-y="3" data-w="18" data-h="6.5"></button>
+
+    <!-- Nav -->
+    <a class="hz" href="#kollektion" aria-label="Kollektion"
+       data-x="23.5" data-y="12.5" data-w="9.5" data-h="5"></a>
+    <a class="hz" href="#trauringe" aria-label="Trauringe"
+       data-x="33.5" data-y="12.5" data-w="9" data-h="5"></a>
+    <a class="hz" href="#schmuck" aria-label="Schmuck"
+       data-x="43" data-y="12.5" data-w="8" data-h="5"></a>
+    <a class="hz" href="#service" aria-label="Service"
+       data-x="51.5" data-y="12.5" data-w="8" data-h="5"></a>
+    <a class="hz" href="#atelier" aria-label="Über uns"
+       data-x="60" data-y="12.5" data-w="9" data-h="5"></a>
+    <a class="hz" href="#kontakt" aria-label="Kontakt"
+       data-x="69.5" data-y="12.5" data-w="8" data-h="5"></a>
+
+    <!-- Hero CTAs -->
+    <button class="hz" type="button" data-modal-open data-topic="Termin vereinbaren" aria-label="Termin vereinbaren"
+       data-x="5" data-y="67" data-w="17" data-h="6.5"></button>
+    <a class="hz" href="#kollektion" aria-label="Unsere Kollektion"
+       data-x="23.5" data-y="67" data-w="14" data-h="6.5"></a>
+  </div>
+ </div>
+</section>
+
+<!-- ================================================================
+     TRUST · 3 badges directly under hero — restores what may crop in cover-mode
+     ================================================================ -->
+<section class="trust trust-after-hero" aria-label="Vertrauenssignale">
+  <div class="trust-item" data-reveal>
+    <div class="trust-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l3 11h12l3-11-5 4-4-7-4 7-5-4z"/></svg>
+    </div>
+    <div class="trust-label">Offizieller Partner</div>
+    <div class="trust-text">Vertrauen. Echtheit. Expertise.</div>
+  </div>
+  <div class="trust-item" data-reveal>
+    <div class="trust-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14.5L7 22l5-3 5 3-2-7.5"/></svg>
+    </div>
+    <div class="trust-label">Authentizität garantiert</div>
+    <div class="trust-text">Jede Uhr geprüft und zertifiziert.</div>
+  </div>
+  <div class="trust-item" data-reveal>
+    <div class="trust-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+    </div>
+    <div class="trust-label">Meisterhafte Beratung</div>
+    <div class="trust-text">Persönlich. Diskret. Kompetent.</div>
+  </div>
+</section>
+
+<!-- ================================================================
+     MARQUEE · tagline scroll between hero and the rest
+     ================================================================ -->
+<section class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Goldschmiedemeister seit 30 Jahren</span><span class="dot">·</span>
+    <span>1.500+ Trauringe vor Ort</span><span class="dot">·</span>
+    <span>Sonderanfertigung in 7–10 Tagen</span><span class="dot">·</span>
+    <span>Goldankauf mit Vertrag</span><span class="dot">·</span>
+    <span>Römerpassage Mainz</span><span class="dot">·</span>
+    <span>Goldschmiedemeister seit 30 Jahren</span><span class="dot">·</span>
+    <span>1.500+ Trauringe vor Ort</span><span class="dot">·</span>
+    <span>Sonderanfertigung in 7–10 Tagen</span><span class="dot">·</span>
+    <span>Goldankauf mit Vertrag</span><span class="dot">·</span>
+    <span>Römerpassage Mainz</span><span class="dot">·</span>
+  </div>
+</section>
+
+<!-- Mobile-Fallback: kompakte Buttons + Nav unter dem Bild auf kleinen Screens -->
+<div class="hero-fallback" aria-label="Schnellzugriff für Mobile">
+  <div class="hero-fallback-row">
+    <button type="button" class="btn-gold" data-modal-open data-topic="Termin vereinbaren">
+      <span>Termin vereinbaren</span>
+    </button>
+    <a href="tel:+4961316388710" class="btn-bordered">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92V21a1 1 0 0 1-1.11 1A19.86 19.86 0 0 1 2 4.11 1 1 0 0 1 3 3h4.09a1 1 0 0 1 1 .75l1 4a1 1 0 0 1-.27 1L7 10.5a16 16 0 0 0 6.5 6.5l1.75-1.82a1 1 0 0 1 1-.27l4 1a1 1 0 0 1 .75 1z"/></svg>
+      <span>06131&nbsp;638871</span>
+    </a>
+  </div>
+  <nav style="display:flex; flex-wrap:wrap; gap:14px 22px; justify-content:center; margin-top:22px; padding-top:22px; border-top:1px solid var(--gold-line);" aria-label="Hauptnavigation Mobile">
+    <a href="#kollektion" style="font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:var(--cream);">Kollektion</a>
+    <a href="#trauringe" style="font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:var(--cream);">Trauringe</a>
+    <a href="#schmuck"   style="font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:var(--cream);">Schmuck</a>
+    <a href="#service"   style="font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:var(--cream);">Service</a>
+    <a href="#atelier"   style="font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:var(--cream);">Über uns</a>
+    <a href="#kontakt"   style="font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:var(--cream);">Kontakt</a>
+  </nav>
+</div>
+
+<!-- ================================================================
+     MARKEN · scrolling brand wordmarks
+     ================================================================ -->
+<section class="brands" aria-label="Geführte Manufakturen">
+  <div class="brands-eyebrow">Geführte Manufakturen</div>
+  <div class="brands-track">
+    <span class="brand-mark italic">Rolex</span>
+    <span class="brand-mark">Omega</span>
+    <span class="brand-mark italic">Breitling</span>
+    <span class="brand-mark">IWC Schaffhausen</span>
+    <span class="brand-mark italic">TAG Heuer</span>
+    <span class="brand-mark">Longines</span>
+    <span class="brand-mark italic">Tudor</span>
+    <span class="brand-mark">Cartier</span>
+    <!-- duplicate for seamless loop -->
+    <span class="brand-mark italic">Rolex</span>
+    <span class="brand-mark">Omega</span>
+    <span class="brand-mark italic">Breitling</span>
+    <span class="brand-mark">IWC Schaffhausen</span>
+    <span class="brand-mark italic">TAG Heuer</span>
+    <span class="brand-mark">Longines</span>
+    <span class="brand-mark italic">Tudor</span>
+    <span class="brand-mark">Cartier</span>
+  </div>
+</section>
+
+<!-- ================================================================
+     KOLLEKTION · alternating featured pieces
+     ================================================================ -->
+<section class="section" id="kollektion">
+  <div data-reveal>
+    <span class="section-eyebrow">Kollektion</span>
+    <h2 class="section-title">
+      Stücke für ein <em>ganzes</em><br />
+      Leben.
+    </h2>
+    <p class="section-lead">
+      Jede Uhr und jedes Schmuckstück in unserer Kollektion ist mit Bedacht ausgewählt —
+      für Menschen, die mehr suchen als ein Accessoire.
+    </p>
+  </div>
+
+  <div class="featured-list">
+    <article class="featured-item" data-reveal>
+      <div class="featured-img" style="background-image:url('img/feature-1.jpg')"></div>
+      <div>
+        <div class="featured-num">01 / Uhren</div>
+        <h3 class="featured-title">Luxusuhren <em>führender</em> Manufakturen</h3>
+        <p class="featured-text">
+          Ausgewählte Modelle von Rolex, Omega, IWC und weiteren Häusern —
+          neu, getragen, vintage. Jede Uhr durchläuft eine Echtheits- und
+          Funktionsprüfung in unserem Atelier, bevor sie in unsere Vitrinen kommt.
+        </p>
+        <a href="#kontakt" class="btn-text">
+          <span>Termin vereinbaren</span>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+    </article>
+
+    <article class="featured-item" data-reveal>
+      <div class="featured-img" style="background-image:url('img/feature-2.jpg')"></div>
+      <div>
+        <div class="featured-num">02 / Schmuck</div>
+        <h3 class="featured-title" id="schmuck">Schmuck mit <em>Charakter</em></h3>
+        <p class="featured-text">
+          Klassische Solitäre, deutsch-türkische Goldschmiedearbeit, moderne Statement-Stücke.
+          14 und 22 Karat Gold, Brillanten in mehrfach geprüfter Qualität.
+          Für besondere Momente — und für jeden Tag.
+        </p>
+        <a href="#kontakt" class="btn-text">
+          <span>Schmuck entdecken</span>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================================================================
+     TRAURINGE
+     ================================================================ -->
+<section class="rings" id="trauringe">
+  <div class="rings-grid">
+    <div data-reveal>
+      <span class="section-eyebrow">Trauringe</span>
+      <h2 class="section-title">
+        Ein <em>Versprechen,</em><br />
+        das Sie tragen.
+      </h2>
+      <p class="section-lead">
+        Über 1.500 Trauringe in unserem Showroom — von klassisch-zeitlos bis
+        zeitgenössisch. Sie finden nicht das Richtige? Goldschmiedemeister
+        Kamer Dündar fertigt Ihren Wunschring nach Maß.
+      </p>
+      <div style="margin-top:32px; display:flex; gap:36px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn-gold" data-modal-open data-topic="Trauringe">
+          <span>Beratung vereinbaren</span>
+        </button>
+        <span style="font-family:var(--font-display); font-style:italic; color:var(--muted); font-size:1.05rem;">
+          Sonderanfertigung in 7–10&nbsp;Tagen.
+        </span>
+      </div>
+    </div>
+
+    <div class="rings-image" role="img" aria-label="Trauringe-Auswahl Juwelier Lemi" data-reveal>
+      <div class="rings-stat">
+        <span class="rings-stat-num">1.500+</span>
+        <span class="rings-stat-label">Modelle vor Ort</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     ATELIER · Vater + Sohn editorial portrait
+     ================================================================ -->
+<section class="atelier" id="atelier">
+  <div class="atelier-image" role="img" aria-label="Werkstatt Juwelier Lemi" data-reveal></div>
+
+  <div class="atelier-content" data-reveal>
+    <span class="section-eyebrow">Über uns</span>
+    <h2 class="section-title">
+      Eine <em>Werkstatt.</em><br />
+      Zwei Generationen.
+    </h2>
+
+    <p style="color:var(--muted); font-size:1.04rem; line-height:1.78; margin-bottom:32px;">
+      Goldschmiedemeister Kamer Dündar führt das Atelier seit über 30 Jahren —
+      mit der ruhigen Präzision eines Handwerks, das Zeit braucht. An seiner Seite
+      arbeitet sein Sohn Mirzal: dieselbe Sorgfalt, eine neue Generation.
+    </p>
+
+    <blockquote class="atelier-quote">
+      „Ein guter Ring entsteht nicht in einer Maschine. Er entsteht in den Händen
+      eines Goldschmieds, der sein Leben damit verbracht hat."
+    </blockquote>
+
+    <div class="atelier-meta">
+      <div class="atelier-meta-cell">
+        <div class="atelier-meta-label">Goldschmiedemeister</div>
+        <div class="atelier-meta-value">Kamer <em>Dündar</em></div>
+      </div>
+      <div class="atelier-meta-cell">
+        <div class="atelier-meta-label">Tradition</div>
+        <div class="atelier-meta-value"><em>30+</em> Jahre</div>
+      </div>
+      <div class="atelier-meta-cell">
+        <div class="atelier-meta-label">Standort</div>
+        <div class="atelier-meta-value">Römerpassage <em>Mainz</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     HERITAGE · the deeper Kamer Dündar story — €10k tier depth
+     ================================================================ -->
+<section class="heritage" aria-labelledby="heritage-title">
+  <div class="heritage-grid">
+    <div class="heritage-text" data-reveal>
+      <span class="section-eyebrow">Tradition</span>
+      <h2 class="section-title" id="heritage-title">
+        Eine <em>Goldschmiede.</em><br />
+        Drei Jahrzehnte.
+      </h2>
+      <p class="heritage-lede">
+        Goldschmiedemeister <strong>Kamer Dündar</strong> hat sein Handwerk in der Türkei gelernt —
+        in einer Werkstatt, in der Gold noch von Hand gehämmert, gegossen und graviert wurde.
+        Vor über 30 Jahren brachte er diese Tradition nach Deutschland.
+      </p>
+      <p class="heritage-body">
+        Heute fertigt er in Mainz: <em>22-Karat-Goldschmuck</em> nach türkischer Tradition,
+        feingliedrige Solitäre, schwere Trauringe nach Maß. Jedes Stück durchläuft die Hände
+        eines Meisters, der weiß, dass ein Ring nicht für ein Jahr gemacht wird — sondern für
+        eine Generation.
+      </p>
+
+      <div class="heritage-stats">
+        <div class="heritage-stat">
+          <div class="heritage-stat-num">30<em>+</em></div>
+          <div class="heritage-stat-lbl">Jahre Goldschmiedekunst</div>
+        </div>
+        <div class="heritage-stat">
+          <div class="heritage-stat-num">22<em>k</em></div>
+          <div class="heritage-stat-lbl">Türkisches Gold</div>
+        </div>
+        <div class="heritage-stat">
+          <div class="heritage-stat-num">1.500<em>+</em></div>
+          <div class="heritage-stat-lbl">Trauringe gefertigt</div>
+        </div>
+        <div class="heritage-stat">
+          <div class="heritage-stat-num">7–10</div>
+          <div class="heritage-stat-lbl">Tage Sonderanfertigung</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="heritage-quote-frame" data-reveal>
+      <svg class="heritage-mark" viewBox="0 0 60 80" aria-hidden="true">
+        <path d="M15 25 Q30 5, 45 25 L45 55 Q30 75, 15 55 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="30" cy="40" r="4" fill="currentColor"/>
+      </svg>
+      <blockquote class="heritage-quote">
+        „Mein Vater hat mir gesagt: ein guter Ring ist still. Er schreit nicht, er prahlt nicht.
+        Er sitzt am Finger und tut sein Leben lang das, was er tun soll — er bleibt."
+      </blockquote>
+      <div class="heritage-attrib">
+        <span>— Kamer Dündar</span>
+        <span class="heritage-attrib-sub">Goldschmiedemeister · Mainz</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PROCESS · how a custom ring is made — 4 numbered steps
+     ================================================================ -->
+<section class="process" id="process" aria-labelledby="process-title">
+  <div class="process-head" data-reveal>
+    <span class="section-eyebrow">Sonderanfertigung</span>
+    <h2 class="section-title" id="process-title">
+      Vom <em>Gespräch</em><br />
+      zum fertigen Ring.
+    </h2>
+    <p class="section-lead">
+      Vier Schritte. Sieben bis zehn Tage. Ein Ring, den es so noch nie gegeben hat —
+      und nie wieder geben wird.
+    </p>
+  </div>
+
+  <ol class="process-steps">
+    <li class="process-step" data-reveal>
+      <div class="process-step-num">01</div>
+      <h3 class="process-step-title">Gespräch</h3>
+      <p class="process-step-text">
+        Sie erzählen, wir hören zu. Stein, Form, Gravur, Trageempfinden — alles fließt in eine
+        erste Skizze. Ohne Verpflichtung, ohne Drängen. 45 Minuten.
+      </p>
+    </li>
+    <li class="process-step" data-reveal>
+      <div class="process-step-num">02</div>
+      <h3 class="process-step-title">Skizze &amp; Wachsmodell</h3>
+      <p class="process-step-text">
+        Aus dem Gespräch entsteht ein Entwurf. Bei Sonderwünschen ein Wachsmodell — damit Sie
+        den Ring vor der Fertigung in der Hand halten können.
+      </p>
+    </li>
+    <li class="process-step" data-reveal>
+      <div class="process-step-num">03</div>
+      <h3 class="process-step-title">Goldschmiede</h3>
+      <p class="process-step-text">
+        Schmelzen, gießen, feilen, schleifen, polieren. Jeder Arbeitsschritt im eigenen Atelier
+        in Mainz, niemals ausgelagert. Ein Stück, eine Hand.
+      </p>
+    </li>
+    <li class="process-step" data-reveal>
+      <div class="process-step-num">04</div>
+      <h3 class="process-step-title">Übergabe</h3>
+      <p class="process-step-text">
+        Sie kommen vorbei, wir prüfen Sitz und Politur gemeinsam. Letzter Feinschliff vor Ort —
+        damit der Ring sich anfühlt, als hätte er schon immer dazugehört.
+      </p>
+    </li>
+  </ol>
+
+  <div class="process-foot" data-reveal>
+    <button type="button" class="btn-gold" data-modal-open data-topic="Sonderanfertigung — Erstgespräch">
+      <span>Erstgespräch vereinbaren</span>
+    </button>
+    <span class="process-foot-note">Kostenlos &amp; unverbindlich. Antwort binnen 24&nbsp;Stunden.</span>
+  </div>
+</section>
+
+<!-- ================================================================
+     SERVICE · 4 numbered horizontal lines
+     ================================================================ -->
+<section class="service" id="service">
+  <div class="service-inner">
+    <div data-reveal>
+      <span class="section-eyebrow">Service</span>
+      <h2 class="section-title">
+        Was wir <em>für Sie</em><br />
+        tun können.
+      </h2>
+      <p class="section-lead">
+        Vier Leistungen — über die Vitrinen hinaus.
+      </p>
+    </div>
+
+    <div class="service-list">
+      <a href="#kontakt" class="service-item" data-modal-open data-topic="Goldankauf" data-reveal>
+        <span class="service-num">— 01</span>
+        <span class="service-title">Goldankauf mit Vertrag</span>
+        <span class="service-text">Tagesaktuelle Bewertung, transparente Auszahlung, schriftlicher Vertrag — Ihr Altgold seriös in neuen Wert verwandelt.</span>
+        <span class="service-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a href="#kontakt" class="service-item" data-modal-open data-topic="Reparatur" data-reveal>
+        <span class="service-num">— 02</span>
+        <span class="service-title">Reparatur &amp; Restaurierung</span>
+        <span class="service-text">Von der gerissenen Kette bis zum Vintage-Uhrwerk — was sich reparieren lässt, reparieren wir. Was Erinnerung trägt, restaurieren wir.</span>
+        <span class="service-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a href="#kontakt" class="service-item" data-modal-open data-topic="Bewertung" data-reveal>
+        <span class="service-num">— 03</span>
+        <span class="service-title">Bewertung &amp; Echtheitsprüfung</span>
+        <span class="service-text">Sie wissen nicht, was Sie haben? Bringen Sie es vorbei. Wir prüfen Material, Punzen, Provenienz — und sagen es Ihnen ehrlich.</span>
+        <span class="service-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a href="#kontakt" class="service-item" data-modal-open data-topic="Sonderanfertigung" data-reveal>
+        <span class="service-num">— 04</span>
+        <span class="service-title">Sonderanfertigung nach Maß</span>
+        <span class="service-text">Ein Ring, ein Anhänger, ein Erbstück neu gefasst. Erstgespräch, Skizze, Wachsmodell, fertiges Stück — meist in 7 bis 10 Tagen.</span>
+        <span class="service-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     STIMMEN · customer voices
+     ================================================================ -->
+<section class="voices" aria-labelledby="voices-title">
+  <div class="voices-head" data-reveal>
+    <span class="section-eyebrow">Stimmen</span>
+    <h2 class="section-title" id="voices-title">
+      Was unsere<br />
+      <em>Kunden</em> sagen.
+    </h2>
+  </div>
+
+  <div class="voices-grid">
+    <figure class="voice" data-reveal>
+      <svg class="voice-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7c-3 0-5 2-5 5v5h6v-7H7c0-1.5 1-3 2-3V7zM18 7c-3 0-5 2-5 5v5h6v-7h-3c0-1.5 1-3 2-3V7z" fill="currentColor"/></svg>
+      <blockquote class="voice-text">
+        Für unsere Trauringe haben wir uns von Herrn Dündar beraten lassen — und am Ende einen
+        Ring nach Maß bekommen. Nicht von der Stange. Genau das, was zu uns passt.
+      </blockquote>
+      <figcaption class="voice-attrib">
+        <span class="voice-name">Sina &amp; Daniel K.</span>
+        <span class="voice-meta">Trauringe · 2025</span>
+      </figcaption>
+    </figure>
+
+    <figure class="voice" data-reveal>
+      <svg class="voice-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7c-3 0-5 2-5 5v5h6v-7H7c0-1.5 1-3 2-3V7zM18 7c-3 0-5 2-5 5v5h6v-7h-3c0-1.5 1-3 2-3V7z" fill="currentColor"/></svg>
+      <blockquote class="voice-text">
+        Ich habe meinen alten Familienschmuck einschmelzen und neu fassen lassen. Was Mirzal
+        daraus gemacht hat, hätte ich mir nicht zu wünschen getraut. Diskret, ehrlich, präzise.
+      </blockquote>
+      <figcaption class="voice-attrib">
+        <span class="voice-name">Aylin Ö.</span>
+        <span class="voice-meta">Sonderanfertigung · 2025</span>
+      </figcaption>
+    </figure>
+
+    <figure class="voice" data-reveal>
+      <svg class="voice-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7c-3 0-5 2-5 5v5h6v-7H7c0-1.5 1-3 2-3V7zM18 7c-3 0-5 2-5 5v5h6v-7h-3c0-1.5 1-3 2-3V7z" fill="currentColor"/></svg>
+      <blockquote class="voice-text">
+        Beim Goldankauf bekommt man hier eine ehrliche Bewertung und einen schriftlichen
+        Vertrag. Kein Druck, keine Tricks. So muss das in Mainz aussehen.
+      </blockquote>
+      <figcaption class="voice-attrib">
+        <span class="voice-name">M. Schäfer</span>
+        <span class="voice-meta">Goldankauf · 2024</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================
+     KONTAKT
+     ================================================================ -->
+<section class="contact" id="kontakt">
+  <div class="contact-info" data-reveal>
+    <span class="section-eyebrow">Kontakt</span>
+    <h2 class="section-title">
+      Kommen Sie <em>vorbei.</em>
+    </h2>
+
+    <div class="contact-block">
+      <div class="contact-label">Adresse</div>
+      <div class="contact-value">
+        Adolf-Kolping-Straße 2<br />
+        Römerpassage <em>·</em> 55116 Mainz
+      </div>
+    </div>
+
+    <div class="contact-block">
+      <div class="contact-label">Telefon</div>
+      <div class="contact-value">
+        <a href="tel:+4961316388710">06131 <em>·</em> 638871</a>
+      </div>
+    </div>
+
+    <div class="contact-block">
+      <div class="contact-label">Öffnungszeiten</div>
+      <div class="contact-value">
+        Mo – Sa <em>·</em> 10:00 – 19:00<br />
+        Sonntag <em>·</em> geschlossen
+      </div>
+    </div>
+
+    <div class="contact-cta">
+      <button type="button" class="btn-gold" data-modal-open data-topic="Beratungstermin">
+        <span>Persönlichen Termin vereinbaren</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="contact-map" data-reveal>
+    <iframe
+      title="Standort Juwelier Lemi auf Karte"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.openstreetmap.org/export/embed.html?bbox=8.2680%2C49.9970%2C8.2780%2C50.0030&amp;layer=mapnik&amp;marker=50.0000%2C8.2730"></iframe>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+     ================================================================ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div></div>
+    <a href="#top" class="footer-brand">LEMI</a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#impressum">Impressum</a>
+      <a href="#datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    © <span id="year">2026</span> Juwelier Lemi · Römerpassage Mainz
+  </div>
+</footer>
+
+<!-- ================================================================
+     BOOKING MODAL
+     ================================================================ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button type="button" class="modal-close" data-modal-close aria-label="Schließen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div class="modal-eyebrow">Anfrage senden</div>
+    <h2 class="modal-title" id="modal-title">Wir freuen uns <em>auf Sie.</em></h2>
+    <p class="modal-text">Hinterlassen Sie uns ein paar Worte — wir melden uns innerhalb von 24&nbsp;Stunden zurück.</p>
+
+    <form class="modal-form" novalidate>
+      <input type="hidden" name="topic" value="Anfrage" />
+
+      <div class="field">
+        <label class="field-label">Name <em>*</em></label>
+        <input type="text" name="name" required maxlength="120" autocomplete="name" placeholder="Ihr Name" />
+      </div>
+
+      <div class="field">
+        <label class="field-label">E-Mail <em>*</em></label>
+        <input type="email" name="email" required maxlength="160" autocomplete="email" placeholder="ihre@adresse.de" />
+        <small class="field-hint">Pflichtfeld — sonst können wir Ihnen nicht antworten.</small>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label">Telefon</label>
+          <input type="tel" name="phone" maxlength="40" autocomplete="tel" placeholder="Optional" />
+        </div>
+        <div class="field">
+          <label class="field-label">Anliegen</label>
+          <input type="text" name="subject" maxlength="120" placeholder="z. B. Trauring-Beratung" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Nachricht</label>
+        <textarea name="message" rows="3" maxlength="2000" placeholder="Was können wir für Sie tun?"></textarea>
+      </div>
+
+      <div class="modal-status" role="status" aria-live="polite"></div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn-gold"><span>Anfrage senden</span></button>
+        <button type="button" class="btn-bordered" data-modal-close><span>Abbrechen</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/main.js?v=1" defer></script>
+</body>
+</html>
