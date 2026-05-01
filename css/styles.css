@@ -6,9 +6,9 @@
 
 :root{
   /* Color palette — matches hero artwork */
-  --bg:           #1a1612;          /* warm olive-dark, NOT pure black */
-  --bg-deep:      #0e0a08;          /* deeper for sections that bookend */
-  --bg-soft:      #221c17;          /* slightly lifted surfaces */
+  --bg:           #1c1612;          /* warm olive-dark, NOT pure black */
+  --bg-deep:      #120c08;          /* slightly warmer than before */
+  --bg-soft:      #241d17;          /* slightly lifted surfaces */
   --gold:         #c9a96c;          /* LEMI logo gold */
   --gold-soft:    #d4b87b;
   --gold-deep:    #b89855;          /* button solid */
@@ -468,80 +468,102 @@ ul{ list-style:none }
 }
 
 /* =================================================================
-   GLOW BLOBS · subtle animated gold spots in dark sections
+   ATMOSPHERIC LIGHT BEAMS · matches hero's cinematic gold radiance
+   Diagonal warm-gold streaks + soft radial glow — subtle but ever-present.
+   Applied to all dark sections so the whole site shares the hero's mood.
    ================================================================= */
-.glow-blob{
-  position:absolute;
-  border-radius:50%;
-  filter:blur(80px);
-  opacity:.5;
-  pointer-events:none;
-  z-index:0;
-  will-change:transform;
-}
-.glow-blob--gold{
-  background:radial-gradient(circle, rgba(201,169,108,.28), transparent 70%);
-}
-.glow-blob--cool{
-  background:radial-gradient(circle, rgba(80,90,120,.18), transparent 70%);
-}
-@keyframes blobDrift1{
-  0%, 100%{ transform:translate3d(0, 0, 0) }
-  50%     { transform:translate3d(60px, -40px, 0) }
-}
-@keyframes blobDrift2{
-  0%, 100%{ transform:translate3d(0, 0, 0) }
-  50%     { transform:translate3d(-50px, 50px, 0) }
-}
-
-/* Apply blobs to dark service / process / contact sections */
-.service, .process, .contact{
+.glow-section{
   isolation:isolate;
   position:relative;
 }
-.service > *, .process > *, .contact > *{
+.glow-section > *{ position:relative; z-index:1 }
+.glow-section::before{
+  /* Diagonal warm light streaks — same angle as hero's lighting */
+  content:""; position:absolute; inset:-10%;
+  background:
+    linear-gradient(118deg,
+      transparent 30%,
+      rgba(212, 184, 123, .10) 42%,
+      rgba(212, 184, 123, .06) 50%,
+      transparent 62%),
+    linear-gradient(132deg,
+      transparent 55%,
+      rgba(201, 169, 108, .08) 70%,
+      transparent 80%);
+  pointer-events:none;
+  z-index:0;
+  filter:blur(28px);
+  animation:beamDrift 22s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.glow-section::after{
+  /* Warm centered radiance — soft glow, like hero's central gold light */
+  content:""; position:absolute;
+  width:70%; height:70%;
+  top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  background:
+    radial-gradient(ellipse 60% 60% at 50% 50%,
+      rgba(201, 169, 108, .14) 0%,
+      rgba(201, 169, 108, .06) 35%,
+      transparent 65%);
+  filter:blur(60px);
+  pointer-events:none;
+  z-index:0;
+  animation:radianceBreath 9s ease-in-out infinite alternate;
+}
+@keyframes beamDrift{
+  0%   { transform:translate3d(-3%, -2%, 0) rotate(0deg) }
+  100% { transform:translate3d(3%, 2%, 0) rotate(.4deg) }
+}
+@keyframes radianceBreath{
+  0%   { opacity:.85; transform:translate(-50%, -50%) scale(1) }
+  100% { opacity:1;   transform:translate(-50%, -50%) scale(1.06) }
+}
+
+/* Apply atmospheric light to ALL dark sections */
+.brands, .service, .process, .contact, .footer{
+  isolation:isolate;
+  position:relative;
+}
+.brands > *, .service > *, .process > *, .contact > *, .footer > *{
   position:relative; z-index:1;
 }
-.service::before{
-  content:""; position:absolute;
-  width:560px; height:560px;
-  top:-120px; left:-100px;
-  background:radial-gradient(circle, rgba(201,169,108,.18), transparent 70%);
-  filter:blur(80px);
-  border-radius:50%;
-  animation:blobDrift1 18s ease-in-out infinite;
-  pointer-events:none; z-index:0;
+.brands::before, .service::before, .process::before,
+.contact::before, .footer::before{
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(118deg,
+      transparent 28%,
+      rgba(212, 184, 123, .09) 42%,
+      rgba(212, 184, 123, .05) 50%,
+      transparent 60%),
+    linear-gradient(132deg,
+      transparent 58%,
+      rgba(201, 169, 108, .07) 72%,
+      transparent 82%);
+  filter:blur(22px);
+  pointer-events:none;
+  z-index:0;
+  animation:beamDrift 22s ease-in-out infinite alternate;
 }
-.service::after{
+.service::after, .process::after, .contact::after{
   content:""; position:absolute;
-  width:480px; height:480px;
-  bottom:-100px; right:-80px;
-  background:radial-gradient(circle, rgba(201,169,108,.12), transparent 70%);
-  filter:blur(80px);
-  border-radius:50%;
-  animation:blobDrift2 22s ease-in-out infinite;
-  pointer-events:none; z-index:0;
+  width:65%; height:65%;
+  top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,
+    rgba(201, 169, 108, .12) 0%,
+    rgba(201, 169, 108, .05) 35%,
+    transparent 65%);
+  filter:blur(60px);
+  pointer-events:none;
+  z-index:0;
+  animation:radianceBreath 9s ease-in-out infinite alternate;
 }
-.process::before{
-  content:""; position:absolute;
-  width:600px; height:600px;
-  top:10%; right:-150px;
-  background:radial-gradient(circle, rgba(201,169,108,.14), transparent 70%);
-  filter:blur(90px);
-  border-radius:50%;
-  animation:blobDrift1 20s ease-in-out infinite;
-  pointer-events:none; z-index:0;
-}
-.contact::before{
-  content:""; position:absolute;
-  width:500px; height:500px;
-  top:20%; left:-120px;
-  background:radial-gradient(circle, rgba(201,169,108,.16), transparent 70%);
-  filter:blur(80px);
-  border-radius:50%;
-  animation:blobDrift2 24s ease-in-out infinite;
-  pointer-events:none; z-index:0;
-}
+/* Slight position shift on each section so it doesn't look identical */
+.process::after{ top:35%; left:65% }
+.contact::after{ top:60%; left:35% }
 
 /* =================================================================
    MARQUEE · USP tagline scroll
@@ -979,6 +1001,25 @@ ul{ list-style:none }
   position:relative;
   max-width:var(--max);
   margin:0 auto;
+  isolation:isolate;
+}
+.section > *{ position:relative; z-index:1 }
+/* Cinematic light atmosphere matching hero — across all dark editorial sections */
+.section::before{
+  content:""; position:absolute; inset:-10%;
+  background:
+    linear-gradient(118deg,
+      transparent 30%,
+      rgba(212, 184, 123, .08) 44%,
+      transparent 58%),
+    linear-gradient(132deg,
+      transparent 60%,
+      rgba(201, 169, 108, .06) 74%,
+      transparent 84%);
+  filter:blur(24px);
+  pointer-events:none;
+  z-index:0;
+  animation:beamDrift 22s ease-in-out infinite alternate;
 }
 .section-eyebrow{
   display:inline-flex; align-items:center; gap:14px;
