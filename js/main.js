@@ -8,55 +8,16 @@
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
   // -------------------- Hero hotzone alignment -----------------
-  // Image inside .hero-stage is rendered with object-fit:cover and
-  // object-position:center top. We translate each .hz's image-relative %s
-  // (data-x/y/w/h, with image being 3:2) into stage-relative %s.
+  // Image renders at natural aspect ratio (no object-fit cropping anymore).
+  // Hotzones use percentages of the image which equals percentages of the stage.
   (function alignHero(){
-    const stage = document.querySelector('.hero-full');
-    const img   = document.querySelector('.hero-art');
-    const zones = Array.from(document.querySelectorAll('.hero-hotzones .hz'));
-    if (!stage || !img || !zones.length) return;
-    const NAT = 1536 / 1024; // 1.5
-
-    function place(){
-      const sw = stage.offsetWidth;
-      const sh = stage.offsetHeight;
-      if (!sw || !sh) return;
-      const stageRatio = sw / sh;
-      let imgW, imgH, imgLeft, imgTop;
-      if (stageRatio >= NAT){
-        // Image fills stage width; height overflows → cropped at bottom (object-position:center top)
-        imgW = sw;
-        imgH = sw / NAT;
-        imgLeft = 0;
-        imgTop = 0;
-      } else {
-        // Image fills stage height; width centered with sidebars
-        imgH = sh;
-        imgW = sh * NAT;
-        imgLeft = (sw - imgW) / 2;
-        imgTop = 0;
-      }
-      zones.forEach(z => {
-        const x = parseFloat(z.dataset.x);
-        const y = parseFloat(z.dataset.y);
-        const w = parseFloat(z.dataset.w);
-        const h = parseFloat(z.dataset.h);
-        const px = imgLeft + (x / 100) * imgW;
-        const py = imgTop  + (y / 100) * imgH;
-        const pw = (w / 100) * imgW;
-        const ph = (h / 100) * imgH;
-        z.style.left   = `${(px / sw) * 100}%`;
-        z.style.top    = `${(py / sh) * 100}%`;
-        z.style.width  = `${(pw / sw) * 100}%`;
-        z.style.height = `${(ph / sh) * 100}%`;
-      });
-    }
-
-    place();
-    if ('ResizeObserver' in window) new ResizeObserver(place).observe(stage);
-    else window.addEventListener('resize', place);
-    if (img.complete) place(); else img.addEventListener('load', place);
+    const zones = $$('.hero-hotzones .hz');
+    zones.forEach(z => {
+      z.style.left   = `${z.dataset.x}%`;
+      z.style.top    = `${z.dataset.y}%`;
+      z.style.width  = `${z.dataset.w}%`;
+      z.style.height = `${z.dataset.h}%`;
+    });
   })();
 
   // -------------------- Footer year ----------------------------

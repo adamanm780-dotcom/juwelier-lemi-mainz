@@ -304,23 +304,20 @@ ul{ list-style:none }
 .hero-full{
   position:relative;
   width:100%;
-  height:100vh;            /* fill viewport height */
   background:var(--bg);
   overflow:hidden;
 }
-/* Stage = the rendered image bounds. We use cover so the artwork fills the full
-   viewport width AND height. Object-position: top center keeps the topbar/logo/nav
-   anchored — bottom (trust badges) may crop, we restore them as a coded section below. */
+/* Image renders at natural aspect ratio (3:2). On wide screens it extends slightly
+   below the fold — that's intentional, user scrolls a few px to see trust badges
+   baked into the artwork. No crop = no information loss. */
 .hero-stage{
-  position:absolute;
-  inset:0;
+  position:relative;
+  width:100%;
   line-height:0;
 }
 .hero-art{
   display:block;
-  width:100%; height:100%;
-  object-fit:cover;
-  object-position:center top;
+  width:100%; height:auto;
   user-select:none;
   -webkit-user-drag:none;
 }
@@ -328,8 +325,6 @@ ul{ list-style:none }
   position:absolute; inset:0;
   pointer-events:none;
 }
-/* When the viewport is taller than the image's natural ratio (rare on desktop,
-   common on mobile portrait), object-position center top gracefully shows the top. */
 .hz{
   position:absolute;
   background:transparent;
@@ -411,6 +406,141 @@ ul{ list-style:none }
   font-weight:400;
   color:var(--muted);
   letter-spacing:.04em;
+}
+
+/* =================================================================
+   ORNAMENT DIVIDER · animated gold accent between sections
+   ================================================================= */
+.ornament-divider{
+  display:flex; align-items:center; justify-content:center;
+  gap:24px;
+  padding:clamp(40px, 5vw, 70px) var(--pad-x);
+  background:var(--bg);
+  position:relative;
+}
+.ornament-line{
+  flex:0 1 220px;
+  height:1px;
+  background:linear-gradient(90deg, transparent, rgba(201,169,108,.55), transparent);
+  position:relative;
+}
+.ornament-line::after{
+  content:""; position:absolute; top:-1px; height:3px;
+  width:30%;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  filter:blur(2px);
+  animation:ornamentSlide 4.5s ease-in-out infinite;
+}
+.ornament-line:first-child::after{
+  animation-direction:alternate-reverse;
+  left:0;
+}
+.ornament-line:last-child::after{
+  animation-direction:alternate;
+  right:0;
+}
+@keyframes ornamentSlide{
+  from{ transform:translateX(-30%); opacity:0 }
+  20% { opacity:1 }
+  80% { opacity:1 }
+  to  { transform:translateX(130%); opacity:0 }
+}
+.ornament-diamond{
+  width:14px; height:14px;
+  background:var(--gold);
+  transform:rotate(45deg);
+  position:relative;
+  animation:diamondPulse 3.5s ease-in-out infinite;
+  box-shadow:0 0 24px rgba(201,169,108,.55), 0 0 48px rgba(201,169,108,.25);
+}
+.ornament-diamond::before{
+  content:""; position:absolute; inset:3px;
+  background:var(--bg);
+  transform:rotate(0deg);
+}
+.ornament-diamond::after{
+  content:""; position:absolute; inset:5px;
+  background:var(--gold);
+}
+@keyframes diamondPulse{
+  0%, 100%{ transform:rotate(45deg) scale(1) }
+  50%     { transform:rotate(225deg) scale(1.15) }
+}
+
+/* =================================================================
+   GLOW BLOBS · subtle animated gold spots in dark sections
+   ================================================================= */
+.glow-blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:.5;
+  pointer-events:none;
+  z-index:0;
+  will-change:transform;
+}
+.glow-blob--gold{
+  background:radial-gradient(circle, rgba(201,169,108,.28), transparent 70%);
+}
+.glow-blob--cool{
+  background:radial-gradient(circle, rgba(80,90,120,.18), transparent 70%);
+}
+@keyframes blobDrift1{
+  0%, 100%{ transform:translate3d(0, 0, 0) }
+  50%     { transform:translate3d(60px, -40px, 0) }
+}
+@keyframes blobDrift2{
+  0%, 100%{ transform:translate3d(0, 0, 0) }
+  50%     { transform:translate3d(-50px, 50px, 0) }
+}
+
+/* Apply blobs to dark service / process / contact sections */
+.service, .process, .contact{
+  isolation:isolate;
+  position:relative;
+}
+.service > *, .process > *, .contact > *{
+  position:relative; z-index:1;
+}
+.service::before{
+  content:""; position:absolute;
+  width:560px; height:560px;
+  top:-120px; left:-100px;
+  background:radial-gradient(circle, rgba(201,169,108,.18), transparent 70%);
+  filter:blur(80px);
+  border-radius:50%;
+  animation:blobDrift1 18s ease-in-out infinite;
+  pointer-events:none; z-index:0;
+}
+.service::after{
+  content:""; position:absolute;
+  width:480px; height:480px;
+  bottom:-100px; right:-80px;
+  background:radial-gradient(circle, rgba(201,169,108,.12), transparent 70%);
+  filter:blur(80px);
+  border-radius:50%;
+  animation:blobDrift2 22s ease-in-out infinite;
+  pointer-events:none; z-index:0;
+}
+.process::before{
+  content:""; position:absolute;
+  width:600px; height:600px;
+  top:10%; right:-150px;
+  background:radial-gradient(circle, rgba(201,169,108,.14), transparent 70%);
+  filter:blur(90px);
+  border-radius:50%;
+  animation:blobDrift1 20s ease-in-out infinite;
+  pointer-events:none; z-index:0;
+}
+.contact::before{
+  content:""; position:absolute;
+  width:500px; height:500px;
+  top:20%; left:-120px;
+  background:radial-gradient(circle, rgba(201,169,108,.16), transparent 70%);
+  filter:blur(80px);
+  border-radius:50%;
+  animation:blobDrift2 24s ease-in-out infinite;
+  pointer-events:none; z-index:0;
 }
 
 /* =================================================================
