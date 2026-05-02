@@ -357,69 +357,140 @@
   }
 
   // -------------------- Pokomo Reel ---------------------------
-  // Scroll-driven 45-frame reveal. Sticky-pinned section, src swap
-  // on scroll progress. Frames preloaded once section is near viewport.
+  // Scroll-driven 45-frame reveal · Canvas + decoded cache + rAF lerp.
+  // Pre-decode every frame so paint is instant. Smooth interpolation
+  // between scroll-driven target frames keeps the animation buttery
+  // even when scroll events arrive in chunks.
   (function pokomoReel(){
     const section = $('.pokomo');
     if (!section) return;
-    const img      = $('#pokomo-frame', section);
-    const fill     = $('.pokomo-progress-fill', section);
-    const counter  = $('.pokomo-counter', section);
-    if (!img) return;
+    const canvas  = $('#pokomo-canvas', section);
+    const fill    = $('.pokomo-progress-fill', section);
+    const counter = $('.pokomo-counter', section);
+    const hint    = $('.pokomo-hint', section);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
 
-    // Respect reduced-motion: section becomes static, no scroll handler.
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const FRAMES = 45;
     const pad = (n) => String(n).padStart(3, '0');
     const url = (i) => `img/pokomo-frames/frame_${pad(i)}.webp`;
+    const cache = new Array(FRAMES);
+    let decoded = 0;
+    let firstReady = false;
 
-    // Preload all frames once the section is near the viewport
-    let preloaded = false;
-    const preload = () => {
-      if (preloaded) return;
-      preloaded = true;
-      for (let i = 1; i <= FRAMES; i++) {
+    // Match canvas backing store to source resolution; CSS handles scaling
+    const draw = (i) => {
+      const im = cache[i];
+      if (!im) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
+    };
+
+    // Pre-decode every frame. Image.decode() resolves once the bitmap
+    // is ready in memory → drawImage is then synchronous & instant.
+    const preload = async () => {
+      // First frame ASAP for initial paint
+      const first = new Image();
+      first.decoding = 'async';
+      first.src = url(1);
+      try { await first.decode(); } catch(_) { await new Promise(r => first.onload = r); }
+      cache[0] = first;
+      firstReady = true;
+      draw(0);
+
+      // Remaining frames in parallel
+      const tasks = [];
+      for (let i = 2; i <= FRAMES; i++) {
         const im = new Image();
         im.decoding = 'async';
         im.src = url(i);
+        const p = (im.decode ? im.decode() : new Promise(r => { im.onload = r; im.onerror = r; }))
+          .then(() => { cache[i - 1] = im; decoded++; })
+          .catch(() => {});
+        tasks.push(p);
       }
+      await Promise.all(tasks);
     };
-    if ('IntersectionObserver' in window) {
-      const pio = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) { preload(); pio.disconnect(); } });
-      }, { rootMargin: '400px 0px 400px 0px' });
-      pio.observe(section);
-    } else {
-      preload();
-    }
 
-    let lastFrame = 0;
-    let ticking = false;
-    const update = () => {
+    // Compute scroll progress 0..1 through the section pin
+    const progressNow = () => {
       const rect = section.getBoundingClientRect();
       const winH = window.innerHeight || document.documentElement.clientHeight;
       const total = section.offsetHeight - winH;
-      if (total <= 0) return;
-      const scrolled = -rect.top;
-      const progress = Math.max(0, Math.min(1, scrolled / total));
-      let frameIdx = 1 + Math.round(progress * (FRAMES - 1));
-      frameIdx = Math.max(1, Math.min(FRAMES, frameIdx));
-      if (frameIdx !== lastFrame) {
-        img.src = url(frameIdx);
-        lastFrame = frameIdx;
-        if (counter) counter.textContent = `Frame ${pad(frameIdx)} / ${pad(FRAMES)}`;
-      }
-      if (fill) fill.style.transform = `scaleX(${progress.toFixed(4)})`;
+      if (total <= 0) return 0;
+      return Math.max(0, Math.min(1, -rect.top / total));
     };
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => { update(); ticking = false; });
-        ticking = true;
+
+    // Lerp: displayed frame eases toward the scroll-driven target
+    let target = 0;
+    let display = 0;
+    let running = false;
+    let lastDrawn = -1;
+
+    const tick = () => {
+      const p = progressNow();
+      target = p * (FRAMES - 1);
+
+      // Fast catch-up for big jumps (page-jumps, anchor links), smooth otherwise
+      const diff = target - display;
+      const ease = Math.abs(diff) > 4 ? 0.5 : 0.22;
+      display += diff * ease;
+      if (Math.abs(diff) < 0.05) display = target;
+
+      const idx = Math.max(0, Math.min(FRAMES - 1, Math.round(display)));
+      if (firstReady && idx !== lastDrawn) {
+        draw(idx);
+        lastDrawn = idx;
+        if (counter) counter.textContent = `Frame ${pad(idx + 1)} / ${pad(FRAMES)}`;
+      }
+
+      if (fill) fill.style.transform = `scaleX(${p.toFixed(4)})`;
+
+      // Hide hint once we're 95%+ through the sequence
+      if (hint) {
+        if (p >= 0.95) hint.classList.add('is-done');
+        else hint.classList.remove('is-done');
+      }
+
+      // Keep ticking while in/near viewport, otherwise idle
+      const r = section.getBoundingClientRect();
+      const inView = r.bottom > -300 && r.top < (window.innerHeight + 300);
+      if (inView) {
+        requestAnimationFrame(tick);
+      } else {
+        running = false;
       }
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    update();
+
+    const ensureRunning = () => {
+      if (running) return;
+      running = true;
+      requestAnimationFrame(tick);
+    };
+
+    // Kick off preload when section enters extended viewport
+    let started = false;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            if (!started) { started = true; preload(); }
+            ensureRunning();
+          }
+        });
+      }, { rootMargin: '600px 0px 600px 0px' });
+      io.observe(section);
+    } else {
+      preload();
+      ensureRunning();
+    }
+
+    // Wake the loop on scroll/resize even if IO missed (e.g. hash jump)
+    const wake = () => ensureRunning();
+    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('resize', wake, { passive: true });
   })();
 })();
