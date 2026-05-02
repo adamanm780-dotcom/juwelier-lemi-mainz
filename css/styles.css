@@ -343,17 +343,24 @@ ul{ list-style:none }
   cursor:pointer;
   pointer-events:auto;
   display:block;
-  border-radius:4px;
-  transition:background .35s var(--ease), box-shadow .35s var(--ease);
 }
-.hz:hover{
-  background:rgba(201,169,108,.10);
-  box-shadow:0 0 0 1px rgba(201,169,108,.35);
+/* Hover-Indikator = dünner Gold-Strich UNTER dem Text — kein Kasten mehr */
+.hz::after{
+  content:""; position:absolute;
+  left:18%; right:18%;
+  bottom:14%;
+  height:1.5px;
+  background:var(--gold);
+  transform:scaleX(0);
+  transform-origin:center;
+  transition:transform .4s var(--ease);
+  box-shadow:0 0 10px rgba(201,169,108,.55);
+  pointer-events:none;
 }
+.hz:hover::after{ transform:scaleX(1) }
 .hz:focus-visible{
   outline:2px solid var(--gold);
   outline-offset:2px;
-  background:rgba(201,169,108,.08);
 }
 
 /* On smaller screens, image text becomes too small to be a useful CTA.
