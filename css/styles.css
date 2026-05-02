@@ -331,10 +331,80 @@ ul{ list-style:none }
   width:100%; height:auto;
   user-select:none;
   -webkit-user-drag:none;
+  /* subtle breathing — barely perceptible, gives the hero life */
+  transform-origin:center center;
+  animation:heroBreathe 24s ease-in-out infinite alternate;
+  will-change:transform;
 }
+@keyframes heroBreathe{
+  from { transform:scale(1) }
+  to   { transform:scale(1.022) }
+}
+
+/* =================================================================
+   HERO LIVING ATMOSPHERE · animated light beams + particles
+   Sit ON TOP of .hero-art, BEHIND .hero-hotzones (so clicks still work).
+   ================================================================= */
+.hero-beam{
+  position:absolute; inset:0;
+  pointer-events:none;
+  z-index:1;
+  mix-blend-mode:overlay;
+  background:linear-gradient(115deg,
+    transparent 30%,
+    rgba(255, 220, 160, .14) 47%,
+    rgba(255, 220, 160, .04) 52%,
+    transparent 65%);
+  animation:beamSweep 14s ease-in-out infinite alternate;
+  will-change:transform, opacity;
+}
+.hero-beam--2{
+  background:linear-gradient(125deg,
+    transparent 55%,
+    rgba(212, 184, 123, .10) 70%,
+    transparent 82%);
+  animation:beamSweep 19s 4s ease-in-out infinite alternate-reverse;
+  mix-blend-mode:screen;
+}
+@keyframes beamSweep{
+  0%   { transform:translateX(-12%); opacity:.55 }
+  50%  { opacity:1 }
+  100% { transform:translateX(12%); opacity:.55 }
+}
+
+.hero-particles{
+  position:absolute; inset:0;
+  pointer-events:none;
+  z-index:2;
+  overflow:hidden;
+}
+.hero-particle{
+  position:absolute;
+  left:var(--l, 50%);
+  bottom:-4%;
+  width:3px; height:3px;
+  border-radius:50%;
+  background:rgba(212, 184, 123, .85);
+  box-shadow:
+    0 0 6px rgba(212, 184, 123, .9),
+    0 0 14px rgba(212, 184, 123, .35);
+  animation:particleRise var(--t, 20s) cubic-bezier(.4, 0, .2, 1) var(--d, 0s) infinite;
+  opacity:0;
+  will-change:transform, opacity;
+}
+@keyframes particleRise{
+  0%   { transform:translate3d(0, 0, 0); opacity:0 }
+  10%  { opacity:.9 }
+  60%  { transform:translate3d(18px, -60vh, 0); opacity:.7 }
+  90%  { opacity:.4 }
+  100% { transform:translate3d(34px, -110vh, 0); opacity:0 }
+}
+
+/* Hotzones must sit on top of all this living atmosphere */
 .hero-hotzones{
   position:absolute; inset:0;
   pointer-events:none;
+  z-index:3;
 }
 .hz{
   position:absolute;

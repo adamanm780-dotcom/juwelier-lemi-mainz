@@ -214,22 +214,8 @@
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
 
-    // -------------------- Hero scroll-tied zoom + lift -------------
-    const heroFull = document.querySelector('.hero-full');
-    const heroArt  = document.querySelector('.hero-art');
-    if (heroFull && heroArt){
-      gsap.to(heroArt, {
-        scale: 1.12,
-        y: '-6%',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroFull,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.6
-        }
-      });
-    }
+    // (Hero scroll-zoom entfernt — würde mit der CSS-Breathe-Animation kollidieren.
+    //  Der Hero hat jetzt CSS-basierte Light-Beams + Particles + Breathing.)
 
     // -------------------- Cinematic parallax bg --------------------
     const cineBg = document.querySelector('.cinematic-bg img');
