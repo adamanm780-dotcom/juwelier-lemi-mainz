@@ -530,6 +530,48 @@
 </section>
 
 <!-- ================================================================
+     POKOMO REEL · 45-Frame scroll-driven product reveal
+     Transparenter Hintergrund (Alpha-WebP) — Stück „schwebt"
+     gegen die dunkle Bühne, Frame-Index folgt dem Scroll-Progress.
+     ================================================================ -->
+<section class="pokomo" id="pokomo" aria-labelledby="pokomo-title">
+  <div class="pokomo-sticky">
+    <div class="pokomo-meta pokomo-meta--tl">Reel · Atelier 2026</div>
+    <div class="pokomo-meta pokomo-meta--tr">Goldschmiedekunst · 45 Frames</div>
+
+    <div class="pokomo-text" data-reveal>
+      <span class="section-eyebrow">Atelier in Bewegung</span>
+      <h2 class="section-title" id="pokomo-title">
+        Ein <em>Stück.</em><br />
+        Eine Geschichte.
+      </h2>
+      <p class="pokomo-lede">
+        Scrollen Sie. Sehen Sie, wie ein Schmuckstück seinen Auftritt findet —
+        gefertigt in unserem Atelier in der Römerpassage Mainz.
+      </p>
+    </div>
+
+    <div class="pokomo-stage">
+      <picture>
+        <img id="pokomo-frame"
+             class="pokomo-frame"
+             src="img/pokomo-frames/frame_001.webp"
+             width="1280" height="720"
+             alt="Pokomo Schmuckstück Juwelier Lemi Mainz · Goldschmiede-Kollektion in 45 Frames"
+             decoding="async"
+             fetchpriority="low" />
+      </picture>
+    </div>
+
+    <div class="pokomo-progress-row" aria-hidden="true">
+      <span class="pokomo-counter">Frame 01 / 45</span>
+      <span class="pokomo-progress"><span class="pokomo-progress-fill"></span></span>
+      <span class="pokomo-tag">Mainz · Römerpassage</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
      ATELIER · Vater + Sohn editorial portrait — CREAM SECTION
      (breaks the dark sequence with a light editorial spread)
      ================================================================ -->
@@ -1009,6 +1051,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=1" defer></script>
+<script src="js/main.js?v=3" defer></script>
 </body>
 </html>
