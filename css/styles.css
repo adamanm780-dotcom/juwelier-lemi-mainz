@@ -344,23 +344,7 @@ ul{ list-style:none }
   pointer-events:auto;
   display:block;
 }
-/* Hover-Indikator = kurzer Gold-Strich, präzise unter dem Text positioniert.
-   Per-hotzone tunable via inline-style (--lx / --ly), default zentriert
-   bei 50% horizontal und 25% von unten (passt für Nav-Items). */
-.hz::after{
-  content:""; position:absolute;
-  left:var(--lx, 50%);
-  bottom:var(--ly, 25%);
-  width:28px;
-  height:1.5px;
-  background:var(--gold);
-  transform:translateX(-50%) scaleX(0);
-  transform-origin:center;
-  transition:transform .4s var(--ease);
-  box-shadow:0 0 10px rgba(201,169,108,.6);
-  pointer-events:none;
-}
-.hz:hover::after{ transform:translateX(-50%) scaleX(1) }
+/* Hover-Indikator entfernt — Cursor-Pointer reicht als Feedback. */
 .hz:focus-visible{
   outline:2px solid var(--gold);
   outline-offset:2px;
