@@ -40,7 +40,7 @@
 html{
   scroll-behavior:smooth;
   -webkit-text-size-adjust:100%;
-  overflow-x:hidden;
+  overflow-x:clip;
 }
 body{
   font-family:var(--font-body);
@@ -49,7 +49,7 @@ body{
   line-height:1.6;
   color:var(--cream);
   background:var(--bg);
-  overflow-x:hidden;
+  overflow-x:clip;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
