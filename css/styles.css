@@ -821,7 +821,15 @@ ul{ list-style:none }
 /* =================================================================
    Word-stagger title reveals (set by JS via SplitText-ish)
    ================================================================= */
-.split-line{ overflow:hidden; display:block }
+.split-line{
+  display:block;
+  overflow:hidden;
+  /* Platz für Descender (g, p, y, etc.) — sonst schneidet overflow:hidden
+     die Unterlängen ab. Das Padding wird durch negativen Margin
+     vom Layout abgezogen, sieht visuell unverändert aus. */
+  padding-bottom:.22em;
+  margin-bottom:-.22em;
+}
 .split-line > span{
   display:inline-block;
   transform:translateY(110%);
