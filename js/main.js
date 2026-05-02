@@ -180,21 +180,50 @@
     });
   }
 
-  // -------------------- Lenis smooth scroll --------------------
-  // Lenis is loaded via CDN. Wait for it and gsap to be available before
-  // wiring up scroll-driven effects. Reduced-motion users skip the lot.
+  // -------------------- Lenis + GSAP — deferred dynamic load -----
+  // Loading these libs (Lenis ~10kb, GSAP+ScrollTrigger ~80kb) eagerly
+  // pushes 200ms+ of script-eval onto the main thread before paint.
+  // Instead: wait for first user intent (scroll/touch/pointer) OR idle,
+  // then fetch them in parallel. Reduced-motion users skip the lot.
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function whenReady(cb){
-    if (window.Lenis && window.gsap && window.ScrollTrigger){ cb(); return; }
-    let tries = 0;
-    const t = setInterval(() => {
-      if (window.Lenis && window.gsap && window.ScrollTrigger){
-        clearInterval(t); cb();
-      } else if (++tries > 60){ clearInterval(t); cb(); /* fall back without libs */ }
-    }, 80);
+
+  const loadScript = (src) => new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+
+  let scrollLibsPromise = null;
+  const ensureScrollLibs = () => {
+    if (scrollLibsPromise) return scrollLibsPromise;
+    scrollLibsPromise = Promise.all([
+      window.Lenis ? Promise.resolve() : loadScript('https://unpkg.com/lenis@1.1.20/dist/lenis.min.js'),
+      window.gsap  ? Promise.resolve() : loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js')
+    ]).then(() =>
+      window.ScrollTrigger ? Promise.resolve() : loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js')
+    );
+    return scrollLibsPromise;
+  };
+
+  // Trigger lib load on first real interaction or after a generous idle window.
+  const wakeOnce = () => {
+    window.removeEventListener('scroll', wakeOnce);
+    window.removeEventListener('pointerdown', wakeOnce);
+    window.removeEventListener('touchstart', wakeOnce);
+    ensureScrollLibs().then(initScrollEffects);
+  };
+  if (!reduced) {
+    window.addEventListener('scroll',      wakeOnce, { passive: true, once: true });
+    window.addEventListener('pointerdown', wakeOnce, { passive: true, once: true });
+    window.addEventListener('touchstart',  wakeOnce, { passive: true, once: true });
+    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1500));
+    idle(wakeOnce, { timeout: 2500 });
   }
 
-  whenReady(() => {
+  let initStarted = false;
+  function initScrollEffects(){
+    if (initStarted) return; initStarted = true;
     if (reduced) return;
     if (!window.Lenis || !window.gsap || !window.ScrollTrigger) return;
 
@@ -344,7 +373,7 @@
         gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' });
       });
     });
-  });
+  }
 
   // -------------------- Topbar shadow on scroll ---------------
   const topbar = $('.topbar');
