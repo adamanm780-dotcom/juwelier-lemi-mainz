@@ -1862,7 +1862,10 @@ body.modal-open{ overflow:hidden }
 
 .pokomo{
   position:relative;
-  height:380vh;             /* 100vh sticky + 280vh scroll → ~6vh per frame, kann nicht durchgeflickt werden */
+  height:220vh;             /* 100vh sticky + 120vh runway → 45 frames @ ~2.7vh/frame.
+                               War 380vh — der lange Pin-Tail erzeugte den Eindruck
+                               einer leeren Sektion nachdem die Animation durch war
+                               und der Pin nach oben rausglitt. */
   background:var(--bg, #1a1612);
   overflow:clip;
 }
@@ -2034,7 +2037,7 @@ body.modal-open{ overflow:hidden }
 }
 
 @media (max-width:760px){
-  .pokomo{ height:340vh }
+  .pokomo{ height:200vh }
   .pokomo-sticky{ padding:48px 5vw 26px }
   .pokomo-meta{ font-size:.54rem; letter-spacing:.22em }
   .pokomo-meta--tl, .pokomo-meta--tr{ top:14px }

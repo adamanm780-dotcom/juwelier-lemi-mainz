@@ -463,9 +463,11 @@
       const p = progressNow();
       target = p * (FRAMES - 1);
 
-      // Fast catch-up for big jumps (page-jumps, anchor links), smooth otherwise
+      // Tight tracking — Animation folgt Scroll fast 1:1, damit beim Verlassen
+      // der Sektion die letzten Frames nicht hinterherhinken. Vorher 0.22 ease
+      // war zu träge bei schnellem Scroll.
       const diff = target - display;
-      const ease = Math.abs(diff) > 4 ? 0.5 : 0.22;
+      const ease = Math.abs(diff) > 4 ? 0.7 : 0.42;
       display += diff * ease;
       if (Math.abs(diff) < 0.05) display = target;
 
