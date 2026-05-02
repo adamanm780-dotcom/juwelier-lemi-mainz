@@ -78,7 +78,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
 
   <!-- Animation libraries (Lenis smooth-scroll + GSAP + ScrollTrigger) -->
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
@@ -552,15 +552,23 @@
     </div>
 
     <div class="pokomo-stage">
-      <picture>
-        <img id="pokomo-frame"
-             class="pokomo-frame"
+      <canvas id="pokomo-canvas"
+              class="pokomo-frame"
+              width="1280" height="720"
+              role="img"
+              aria-label="Pokomo Schmuckstück Juwelier Lemi Mainz · Goldschmiede-Kollektion in 45 Frames"></canvas>
+      <noscript>
+        <img class="pokomo-frame pokomo-frame--fallback"
              src="img/pokomo-frames/frame_001.webp"
              width="1280" height="720"
-             alt="Pokomo Schmuckstück Juwelier Lemi Mainz · Goldschmiede-Kollektion in 45 Frames"
-             decoding="async"
-             fetchpriority="low" />
-      </picture>
+             alt="Pokomo Schmuckstück Juwelier Lemi Mainz · Goldschmiede-Kollektion"
+             loading="lazy" decoding="async" />
+      </noscript>
+    </div>
+
+    <div class="pokomo-hint" aria-hidden="true">
+      <span class="pokomo-hint-arrow" aria-hidden="true">↓</span>
+      <span class="pokomo-hint-text">Weiter scrollen — Animation läuft mit</span>
     </div>
 
     <div class="pokomo-progress-row" aria-hidden="true">
@@ -1051,6 +1059,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>
