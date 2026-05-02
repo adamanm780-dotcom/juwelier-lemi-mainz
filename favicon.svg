@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Juwelier Lemi">
+  <rect width="64" height="64" rx="10" fill="#1a1612"/>
+  <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle"
+        font-family="'Cormorant Garamond', 'Times New Roman', serif"
+        font-size="34" font-style="italic" font-weight="500" fill="#c9a96c"
+        letter-spacing="-1">L</text>
+  <circle cx="46" cy="20" r="2.4" fill="#e8dcc4"/>
+</svg>

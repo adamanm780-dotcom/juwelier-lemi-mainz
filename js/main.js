@@ -355,4 +355,71 @@
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   }
+
+  // -------------------- Pokomo Reel ---------------------------
+  // Scroll-driven 45-frame reveal. Sticky-pinned section, src swap
+  // on scroll progress. Frames preloaded once section is near viewport.
+  (function pokomoReel(){
+    const section = $('.pokomo');
+    if (!section) return;
+    const img      = $('#pokomo-frame', section);
+    const fill     = $('.pokomo-progress-fill', section);
+    const counter  = $('.pokomo-counter', section);
+    if (!img) return;
+
+    // Respect reduced-motion: section becomes static, no scroll handler.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const FRAMES = 45;
+    const pad = (n) => String(n).padStart(3, '0');
+    const url = (i) => `img/pokomo-frames/frame_${pad(i)}.webp`;
+
+    // Preload all frames once the section is near the viewport
+    let preloaded = false;
+    const preload = () => {
+      if (preloaded) return;
+      preloaded = true;
+      for (let i = 1; i <= FRAMES; i++) {
+        const im = new Image();
+        im.decoding = 'async';
+        im.src = url(i);
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      const pio = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { preload(); pio.disconnect(); } });
+      }, { rootMargin: '400px 0px 400px 0px' });
+      pio.observe(section);
+    } else {
+      preload();
+    }
+
+    let lastFrame = 0;
+    let ticking = false;
+    const update = () => {
+      const rect = section.getBoundingClientRect();
+      const winH = window.innerHeight || document.documentElement.clientHeight;
+      const total = section.offsetHeight - winH;
+      if (total <= 0) return;
+      const scrolled = -rect.top;
+      const progress = Math.max(0, Math.min(1, scrolled / total));
+      let frameIdx = 1 + Math.round(progress * (FRAMES - 1));
+      frameIdx = Math.max(1, Math.min(FRAMES, frameIdx));
+      if (frameIdx !== lastFrame) {
+        img.src = url(frameIdx);
+        lastFrame = frameIdx;
+        if (counter) counter.textContent = `Frame ${pad(frameIdx)} / ${pad(FRAMES)}`;
+      }
+      if (fill) fill.style.transform = `scaleX(${progress.toFixed(4)})`;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => { update(); ticking = false; });
+        ticking = true;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  })();
 })();

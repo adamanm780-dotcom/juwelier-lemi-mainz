@@ -1,0 +1,25 @@
+# Juwelier Lemi · Mainz
+# https://www.lemi-juwelier.de/
+
+User-agent: *
+Allow: /
+Disallow: /img/_originals/
+Disallow: /*.json$
+
+# AI / LLM crawlers — explicitly allowed for visibility in AI search
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.lemi-juwelier.de/sitemap.xml

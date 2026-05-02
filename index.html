@@ -1,31 +1,335 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-DE">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1a1612" />
-  <title>Juwelier Lemi · Mainz · Römerpassage — Luxusuhren, Trauringe & Schmuck</title>
-  <meta name="description" content="Juwelier Lemi in der Römerpassage Mainz — exklusive Luxusuhren, 1.500+ Trauringe, Sonderanfertigung in 7–10 Tagen, Goldankauf mit Vertrag. Familienunternehmen, Goldschmiedemeister seit 30+ Jahren." />
+  <meta name="format-detection" content="telephone=yes" />
 
+  <!-- ================================================================
+       PRIMARY SEO
+       ================================================================ -->
+  <title>Juwelier Lemi Mainz · Luxusuhren, Trauringe & Schmuck · Römerpassage</title>
+  <meta name="description" content="Juwelier Lemi in der Römerpassage Mainz: 1.500+ Trauringe, Luxusuhren von Rolex bis IWC, Sonderanfertigung vom Goldschmiedemeister in 7–10 Tagen, Goldankauf mit Vertrag." />
+  <meta name="keywords" content="Juwelier Mainz, Trauringe Mainz, Luxusuhren Mainz, Goldankauf Mainz, Sonderanfertigung Mainz, Goldschmied Mainz, Römerpassage Mainz, Rolex Mainz, Juwelier Lemi" />
+  <meta name="author" content="Juwelier Lemi · Kamer Dündar" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+  <link rel="canonical" href="https://www.lemi-juwelier.de/" />
+  <link rel="alternate" href="https://www.lemi-juwelier.de/" hreflang="de-DE" />
+  <link rel="alternate" href="https://www.lemi-juwelier.de/" hreflang="x-default" />
+
+  <!-- Geo signals for local SEO (Adolf-Kolping-Straße 2, 55116 Mainz) -->
+  <meta name="geo.region" content="DE-RP" />
+  <meta name="geo.placename" content="Mainz" />
+  <meta name="geo.position" content="50.0008;8.2680" />
+  <meta name="ICBM" content="50.0008, 8.2680" />
+
+  <!-- ================================================================
+       OPEN GRAPH · social sharing
+       ================================================================ -->
+  <meta property="og:type" content="business.business" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content="Juwelier Lemi" />
+  <meta property="og:title" content="Juwelier Lemi Mainz · Luxusuhren, Trauringe & Schmuck" />
+  <meta property="og:description" content="Editorial Luxus-Juwelier in der Römerpassage Mainz: 1.500+ Trauringe, Sonderanfertigung vom Goldschmiedemeister in 7–10 Tagen, Goldankauf mit Vertrag." />
+  <meta property="og:url" content="https://www.lemi-juwelier.de/" />
+  <meta property="og:image" content="https://www.lemi-juwelier.de/img/hero.jpg" />
+  <meta property="og:image:secure_url" content="https://www.lemi-juwelier.de/img/hero.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="Juwelier Lemi · Luxusuhren-Auslage in der Römerpassage Mainz" />
+  <meta property="business:contact_data:street_address" content="Adolf-Kolping-Straße 2" />
+  <meta property="business:contact_data:locality" content="Mainz" />
+  <meta property="business:contact_data:postal_code" content="55116" />
+  <meta property="business:contact_data:country_name" content="Germany" />
+  <meta property="business:contact_data:phone_number" content="+49 6131 638871" />
+  <meta property="place:location:latitude" content="50.0008" />
+  <meta property="place:location:longitude" content="8.2680" />
+
+  <!-- ================================================================
+       TWITTER CARD
+       ================================================================ -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Juwelier Lemi Mainz · Luxusuhren & Trauringe" />
+  <meta name="twitter:description" content="1.500+ Trauringe, Luxusuhren von Rolex bis IWC, Sonderanfertigung in 7–10 Tagen. Römerpassage Mainz." />
+  <meta name="twitter:image" content="https://www.lemi-juwelier.de/img/hero.jpg" />
+  <meta name="twitter:image:alt" content="Juwelier Lemi · Römerpassage Mainz" />
+
+  <!-- ================================================================
+       FAVICONS · PWA manifest
+       ================================================================ -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="alternate icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="Juwelier Lemi" />
+  <meta name="application-name" content="Juwelier Lemi" />
+
+  <!-- ================================================================
+       PERFORMANCE · preload hero, preconnect fonts
+       ================================================================ -->
+  <link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 
   <!-- Animation libraries (Lenis smooth-scroll + GSAP + ScrollTrigger) -->
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <!-- ================================================================
+       STRUCTURED DATA · JSON-LD
+       JewelryStore + Organization + Person + FAQPage + WebSite
+       ================================================================ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "JewelryStore",
+        "@id": "https://www.lemi-juwelier.de/#business",
+        "name": "Juwelier Lemi",
+        "alternateName": "Juwelier Lemi Mainz",
+        "description": "Editorial Luxus-Juwelier in der Römerpassage Mainz mit über 1.500 Trauringen, Luxusuhren, Goldankauf und Sonderanfertigung vom Goldschmiedemeister.",
+        "url": "https://www.lemi-juwelier.de/",
+        "logo": "https://www.lemi-juwelier.de/img/logo.png",
+        "image": [
+          "https://www.lemi-juwelier.de/img/hero.jpg",
+          "https://www.lemi-juwelier.de/img/atelier.jpg",
+          "https://www.lemi-juwelier.de/img/rings.jpg"
+        ],
+        "telephone": "+49-6131-638871",
+        "email": "info@lemi-juwelier.de",
+        "priceRange": "€€€",
+        "currenciesAccepted": "EUR",
+        "paymentAccepted": "Cash, Credit Card, Debit Card, EC-Karte",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Adolf-Kolping-Straße 2",
+          "addressLocality": "Mainz",
+          "postalCode": "55116",
+          "addressRegion": "Rheinland-Pfalz",
+          "addressCountry": "DE"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 50.0008,
+          "longitude": 8.2680
+        },
+        "hasMap": "https://www.google.com/maps?q=Juwelier+Lemi+R%C3%B6merpassage+Mainz",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+            "opens": "10:00",
+            "closes": "19:00"
+          }
+        ],
+        "areaServed": [
+          { "@type": "City", "name": "Mainz" },
+          { "@type": "City", "name": "Wiesbaden" },
+          { "@type": "City", "name": "Frankfurt am Main" },
+          { "@type": "AdministrativeArea", "name": "Rhein-Main" }
+        ],
+        "founder": { "@id": "https://www.lemi-juwelier.de/#kamer" },
+        "employee": [
+          { "@id": "https://www.lemi-juwelier.de/#kamer" },
+          { "@id": "https://www.lemi-juwelier.de/#mirzal" }
+        ],
+        "knowsAbout": [
+          "Trauringe",
+          "Luxusuhren",
+          "Goldschmiedekunst",
+          "22-Karat-Gold",
+          "Sonderanfertigung",
+          "Goldankauf",
+          "Schmuckreparatur",
+          "Echtheitsprüfung"
+        ],
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Trauringe nach Maß",
+              "description": "Über 1.500 Trauringe im Showroom plus Sonderanfertigung in 7–10 Tagen vom Goldschmiedemeister."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sonderanfertigung",
+              "description": "Vom Erstgespräch über Skizze und Wachsmodell bis zum fertigen Stück — meist in 7 bis 10 Tagen."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Goldankauf mit Vertrag",
+              "description": "Tagesaktuelle Bewertung, transparente Auszahlung, schriftlicher Vertrag."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Reparatur & Restaurierung",
+              "description": "Von der gerissenen Kette bis zum Vintage-Uhrwerk."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Bewertung & Echtheitsprüfung",
+              "description": "Prüfung von Material, Punzen und Provenienz."
+            }
+          }
+        ],
+        "brand": [
+          { "@type": "Brand", "name": "Rolex" },
+          { "@type": "Brand", "name": "Omega" },
+          { "@type": "Brand", "name": "Breitling" },
+          { "@type": "Brand", "name": "IWC Schaffhausen" },
+          { "@type": "Brand", "name": "TAG Heuer" },
+          { "@type": "Brand", "name": "Longines" },
+          { "@type": "Brand", "name": "Tudor" },
+          { "@type": "Brand", "name": "Cartier" }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.lemi-juwelier.de/#organization",
+        "name": "Juwelier Lemi",
+        "url": "https://www.lemi-juwelier.de/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.lemi-juwelier.de/img/logo.png"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+49-6131-638871",
+          "contactType": "customer service",
+          "areaServed": "DE",
+          "availableLanguage": ["German","Turkish","English"]
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.lemi-juwelier.de/#kamer",
+        "name": "Kamer Dündar",
+        "jobTitle": "Goldschmiedemeister",
+        "worksFor": { "@id": "https://www.lemi-juwelier.de/#business" },
+        "description": "Goldschmiedemeister mit über 30 Jahren Erfahrung, ausgebildet in der Türkei, seit drei Jahrzehnten in Mainz."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.lemi-juwelier.de/#mirzal",
+        "name": "Mirzal Dündar",
+        "jobTitle": "Goldschmied",
+        "worksFor": { "@id": "https://www.lemi-juwelier.de/#business" },
+        "description": "Sohn von Kamer Dündar, zweite Generation im Familienatelier in der Römerpassage Mainz."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.lemi-juwelier.de/#website",
+        "url": "https://www.lemi-juwelier.de/",
+        "name": "Juwelier Lemi",
+        "publisher": { "@id": "https://www.lemi-juwelier.de/#organization" },
+        "inLanguage": "de-DE"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.lemi-juwelier.de/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Wo finde ich Juwelier Lemi in Mainz?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Juwelier Lemi befindet sich in der Römerpassage Mainz, Adolf-Kolping-Straße 2, 55116 Mainz — direkt im Herzen der Mainzer Innenstadt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie lange dauert eine Sonderanfertigung bei Juwelier Lemi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Eine Sonderanfertigung — vom Erstgespräch über Skizze und Wachsmodell bis zum fertigen Ring — dauert in der Regel 7 bis 10 Tage. Bei besonders komplexen Stücken kann der Zeitraum geringfügig länger sein."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Welche Marken führt Juwelier Lemi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Wir führen Modelle von Rolex, Omega, Breitling, IWC Schaffhausen, TAG Heuer, Longines, Tudor und Cartier — neu, getragen und vintage. Jede Uhr wird vor dem Verkauf in unserem Atelier auf Echtheit und Funktion geprüft."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kauft Juwelier Lemi Altgold an?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Wir bieten Goldankauf mit tagesaktueller Bewertung, transparenter Auszahlung und schriftlichem Vertrag. Bringen Sie Ihren Schmuck einfach vorbei — eine Bewertung dauert meist nur wenige Minuten."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie viele Trauringe haben Sie vor Ort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Über 1.500 Trauringe — von klassisch-zeitlos bis zeitgenössisch. Sie finden nicht das Richtige? Goldschmiedemeister Kamer Dündar fertigt Ihren Wunschring nach Maß."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wann hat Juwelier Lemi geöffnet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Montag bis Samstag von 10:00 bis 19:00 Uhr. Sonntags geschlossen. Für eine persönliche Beratung empfehlen wir, vorab einen Termin zu vereinbaren."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bietet Juwelier Lemi auch Schmuckreparaturen an?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Von der gerissenen Kette bis zum Vintage-Uhrwerk reparieren und restaurieren wir nahezu alles, was sich reparieren lässt — direkt im hauseigenen Atelier in Mainz."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+
+<!-- Skip-Link für Tastaturnutzer (a11y + SEO Bonus) -->
+<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
 
 <!-- ================================================================
      HERO · Full nanobanana artwork with interactive overlay
      ================================================================ -->
-<section class="hero-full" id="top" aria-label="Juwelier Lemi — Hero">
+<header class="hero-full" id="top" role="banner" aria-label="Juwelier Lemi — Hero">
+ <!-- SEO-relevanter H1 (visuell verborgen, da Headline im Hero-Bild gerendert ist) -->
+ <h1 class="visually-hidden">Juwelier Lemi Mainz · Luxusuhren, Trauringe und Schmuck in der Römerpassage</h1>
  <div class="hero-stage">
-  <img class="hero-art" src="img/hero.jpg" alt="Juwelier Lemi · Exklusive Luxusuhren in der Römerpassage Mainz" />
+  <img class="hero-art" src="img/hero.jpg"
+       width="1536" height="1024"
+       fetchpriority="high" decoding="async"
+       alt="Juwelier Lemi · Exklusive Luxusuhren-Auslage und Trauringe in der Römerpassage Mainz" />
 
   <!-- Animated gold light beam drifting across the artwork -->
   <div class="hero-beam" aria-hidden="true"></div>
@@ -88,7 +392,9 @@
        style="--lx:50%; --ly:13%"></a>
   </div>
  </div>
-</section>
+</header>
+
+<main id="main">
 
 <!-- Animated divider · gold ornament between hero and brands -->
 <div class="ornament-divider" aria-hidden="true">
@@ -150,7 +456,7 @@
 <section class="section" id="kollektion">
   <div class="featured-list">
     <article class="featured-item" data-reveal>
-      <div class="featured-img" style="background-image:url('img/feature-1.jpg')"></div>
+      <div class="featured-img" style="background-image:url('img/feature-1.jpg')" role="img" aria-label="Luxusuhren-Kollektion bei Juwelier Lemi Mainz · Rolex, Omega, IWC und weitere Manufakturen"></div>
       <div>
         <span class="section-eyebrow">Kollektion · 01</span>
         <h2 class="section-title">
@@ -170,7 +476,7 @@
     </article>
 
     <article class="featured-item" data-reveal id="schmuck">
-      <div class="featured-img" style="background-image:url('img/feature-2.jpg')"></div>
+      <div class="featured-img" style="background-image:url('img/feature-2.jpg')" role="img" aria-label="Schmuck-Kollektion Juwelier Lemi · 22-Karat-Goldschmuck, Solitäre und Statement-Stücke"></div>
       <div>
         <div class="featured-num">— 02 / Schmuck</div>
         <h3 class="featured-title">Schmuck mit <em>Charakter.</em></h3>
@@ -214,11 +520,53 @@
       </div>
     </div>
 
-    <div class="rings-image" role="img" aria-label="Trauringe-Auswahl Juwelier Lemi" data-reveal>
+    <div class="rings-image" role="img" aria-label="Über 1.500 Trauringe im Showroom von Juwelier Lemi Mainz — Auswahl von klassisch bis zeitgenössisch" data-reveal>
       <div class="rings-stat">
         <span class="rings-stat-num">1.500+</span>
         <span class="rings-stat-label">Modelle vor Ort</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     POKOMO REEL · 45-Frame scroll-driven product reveal
+     Transparenter Hintergrund (Alpha-WebP) — Stück „schwebt"
+     gegen die dunkle Bühne, Frame-Index folgt dem Scroll-Progress.
+     ================================================================ -->
+<section class="pokomo" id="pokomo" aria-labelledby="pokomo-title">
+  <div class="pokomo-sticky">
+    <div class="pokomo-meta pokomo-meta--tl">Reel · Atelier 2026</div>
+    <div class="pokomo-meta pokomo-meta--tr">Goldschmiedekunst · 45 Frames</div>
+
+    <div class="pokomo-text" data-reveal>
+      <span class="section-eyebrow">Atelier in Bewegung</span>
+      <h2 class="section-title" id="pokomo-title">
+        Ein <em>Stück.</em><br />
+        Eine Geschichte.
+      </h2>
+      <p class="pokomo-lede">
+        Scrollen Sie. Sehen Sie, wie ein Schmuckstück seinen Auftritt findet —
+        gefertigt in unserem Atelier in der Römerpassage Mainz.
+      </p>
+    </div>
+
+    <div class="pokomo-stage">
+      <picture>
+        <img id="pokomo-frame"
+             class="pokomo-frame"
+             src="img/pokomo-frames/frame_001.webp"
+             width="1280" height="720"
+             alt="Pokomo Schmuckstück Juwelier Lemi Mainz · Goldschmiede-Kollektion in 45 Frames"
+             decoding="async"
+             fetchpriority="low" />
+      </picture>
+    </div>
+
+    <div class="pokomo-progress-row" aria-hidden="true">
+      <span class="pokomo-counter">Frame 01 / 45</span>
+      <span class="pokomo-progress"><span class="pokomo-progress-fill"></span></span>
+      <span class="pokomo-tag">Mainz · Römerpassage</span>
     </div>
   </div>
 </section>
@@ -229,7 +577,7 @@
      ================================================================ -->
 <div class="atelier-wrap">
 <section class="atelier" id="atelier">
-  <div class="atelier-image" role="img" aria-label="Werkstatt Juwelier Lemi" data-reveal></div>
+  <div class="atelier-image" role="img" aria-label="Goldschmiede-Atelier Juwelier Lemi Mainz · Goldschmiedemeister Kamer Dündar mit Sohn Mirzal" data-reveal></div>
 
   <div class="atelier-content" data-reveal>
     <span class="section-eyebrow">Über uns</span>
@@ -273,7 +621,7 @@
 <section class="cinematic" aria-label="Goldschmiedekunst in Bewegung">
   <div class="cinematic-stage">
     <div class="cinematic-bg" aria-hidden="true">
-      <img src="img/marble.png" alt="" />
+      <img src="img/marble.png" alt="" loading="lazy" decoding="async" width="1920" height="1080" />
     </div>
     <div class="cinematic-grain" aria-hidden="true"></div>
     <div class="cinematic-meta cinematic-meta--tl">Atelier No. 01 — Mainz</div>
@@ -515,9 +863,73 @@
 </section>
 
 <!-- ================================================================
+     FAQ · häufige Fragen (feeds FAQPage rich result in Google)
+     ================================================================ -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="faq-head" data-reveal>
+    <span class="section-eyebrow">Häufige Fragen</span>
+    <h2 class="section-title" id="faq-title">
+      Was Kunden uns<br />
+      <em>am häufigsten</em> fragen.
+    </h2>
+  </div>
+
+  <div class="faq-list">
+    <details class="faq-item" data-reveal>
+      <summary class="faq-q">Wo finde ich Juwelier Lemi in Mainz?</summary>
+      <div class="faq-a">
+        <p>Juwelier Lemi befindet sich in der <strong>Römerpassage Mainz</strong>, Adolf-Kolping-Straße 2, 55116 Mainz — direkt im Herzen der Mainzer Innenstadt, fußläufig zum Hauptbahnhof.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" data-reveal>
+      <summary class="faq-q">Wie lange dauert eine Sonderanfertigung?</summary>
+      <div class="faq-a">
+        <p>Vom Erstgespräch über Skizze und Wachsmodell bis zum fertigen Ring dauert eine Sonderanfertigung in der Regel <strong>7 bis 10 Tage</strong>. Bei besonders komplexen Stücken kann der Zeitraum geringfügig länger sein.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" data-reveal>
+      <summary class="faq-q">Welche Uhrenmarken führt Juwelier Lemi?</summary>
+      <div class="faq-a">
+        <p>Wir führen Modelle von <strong>Rolex, Omega, Breitling, IWC Schaffhausen, TAG Heuer, Longines, Tudor und Cartier</strong> — neu, getragen und vintage. Jede Uhr wird vor dem Verkauf in unserem Atelier auf Echtheit und Funktion geprüft.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" data-reveal>
+      <summary class="faq-q">Kauft Juwelier Lemi auch Altgold an?</summary>
+      <div class="faq-a">
+        <p>Ja. Wir bieten <strong>Goldankauf mit tagesaktueller Bewertung</strong>, transparenter Auszahlung und schriftlichem Vertrag. Bringen Sie Ihren Schmuck einfach vorbei — eine Bewertung dauert meist nur wenige Minuten.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" data-reveal>
+      <summary class="faq-q">Wie viele Trauringe haben Sie vor Ort?</summary>
+      <div class="faq-a">
+        <p>Über <strong>1.500 Trauringe</strong> — von klassisch-zeitlos bis zeitgenössisch. Sie finden nicht das Richtige? Goldschmiedemeister Kamer Dündar fertigt Ihren Wunschring nach Maß.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" data-reveal>
+      <summary class="faq-q">Wann hat Juwelier Lemi geöffnet?</summary>
+      <div class="faq-a">
+        <p><strong>Montag bis Samstag von 10:00 bis 19:00 Uhr.</strong> Sonntags geschlossen. Für eine persönliche Beratung empfehlen wir, vorab telefonisch einen Termin zu vereinbaren.</p>
+      </div>
+    </details>
+
+    <details class="faq-item" data-reveal>
+      <summary class="faq-q">Bietet Juwelier Lemi Schmuckreparaturen an?</summary>
+      <div class="faq-a">
+        <p>Ja. Von der gerissenen Kette bis zum Vintage-Uhrwerk reparieren und restaurieren wir nahezu alles, was sich reparieren lässt — direkt im hauseigenen Atelier in Mainz, niemals ausgelagert.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================================================================
      KONTAKT
      ================================================================ -->
-<section class="contact" id="kontakt">
+<section class="contact" id="kontakt" itemscope itemtype="https://schema.org/JewelryStore">
   <div class="contact-info" data-reveal>
     <span class="section-eyebrow">Kontakt</span>
     <h2 class="section-title">
@@ -556,28 +968,32 @@
 
   <div class="contact-map" data-reveal>
     <iframe
-      title="Standort Juwelier Lemi · Google Maps"
+      title="Standort Juwelier Lemi in der Römerpassage Mainz · Google Maps"
       loading="lazy"
+      width="100%"
+      height="100%"
       referrerpolicy="no-referrer-when-downgrade"
       allowfullscreen=""
       src="https://www.google.com/maps?q=Juwelier+Lemi+R%C3%B6merpassage+Mainz&hl=de&z=18&output=embed"></iframe>
   </div>
 </section>
 
+</main>
+
 <!-- ================================================================
      FOOTER
      ================================================================ -->
-<footer class="footer">
+<footer class="footer" role="contentinfo">
   <div class="footer-inner">
     <div></div>
-    <a href="#top" class="footer-brand">LEMI</a>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="#impressum">Impressum</a>
-      <a href="#datenschutz">Datenschutz</a>
+    <a href="#top" class="footer-brand" aria-label="Juwelier Lemi · zurück zum Anfang">LEMI</a>
+    <nav class="footer-links" aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
     </nav>
   </div>
   <div class="footer-bottom">
-    © <span id="year">2026</span> Juwelier Lemi · Römerpassage Mainz
+    © <span id="year">2026</span> Juwelier Lemi · Römerpassage Mainz · Adolf-Kolping-Straße 2, 55116 Mainz · <a href="tel:+4961316388710">06131 638871</a>
   </div>
 </footer>
 
@@ -635,6 +1051,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=1" defer></script>
+<script src="js/main.js?v=3" defer></script>
 </body>
 </html>
