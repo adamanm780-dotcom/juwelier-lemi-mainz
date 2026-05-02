@@ -1862,7 +1862,7 @@ body.modal-open{ overflow:hidden }
 
 .pokomo{
   position:relative;
-  height:220vh;             /* 100vh sticky + 120vh scroll → smooth pacing */
+  height:380vh;             /* 100vh sticky + 280vh scroll → ~6vh per frame, kann nicht durchgeflickt werden */
   background:var(--bg, #1a1612);
   overflow:clip;
 }
@@ -1870,10 +1870,12 @@ body.modal-open{ overflow:hidden }
   position:sticky;
   top:0;
   height:100vh;
-  display:grid;
-  grid-template-rows:auto 1fr auto;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
   align-items:center;
-  padding:64px 6vw 36px;
+  justify-content:space-between;   /* Text oben · Stage Mitte · Progress unten */
+  padding:60px 6vw 32px;
   overflow:hidden;
 }
 
@@ -1891,25 +1893,25 @@ body.modal-open{ overflow:hidden }
 .pokomo-meta--tr{ top:24px; right:6vw }
 
 .pokomo-text{
+  flex:0 0 auto;
   text-align:center;
   max-width:720px;
-  margin:0 auto;
-  align-self:start;
+  width:100%;
   position:relative;
   z-index:2;
 }
 .pokomo-text .section-eyebrow{
   display:inline-block;
-  margin-bottom:14px;
+  margin-bottom:12px;
 }
 .pokomo-text .section-title{
-  font-size:clamp(2rem, 4vw, 3.4rem);
-  margin:0 0 16px;
+  font-size:clamp(1.8rem, 3.4vw, 3rem);
+  margin:0 0 14px;
 }
 .pokomo-lede{
   color:var(--muted, #a89882);
-  font-size:.96rem;
-  line-height:1.65;
+  font-size:.94rem;
+  line-height:1.6;
   max-width:480px;
   margin:0 auto;
   font-family:var(--font-display, 'Cormorant Garamond', serif);
@@ -1917,50 +1919,61 @@ body.modal-open{ overflow:hidden }
 }
 
 .pokomo-stage{
+  flex:1 1 auto;
+  width:100%;
+  min-height:0;             /* allow flex item to shrink/grow */
   display:flex;
   align-items:center;
   justify-content:center;
-  height:100%;
   position:relative;
   z-index:1;
-  margin:8px 0;
+  padding:18px 0 24px;
 }
 .pokomo-frame{
   display:block;
-  width:auto;
-  height:auto;
-  max-width:min(92vw, 1280px);
-  max-height:min(70vh, 760px);
+  width:100%;
+  height:100%;
+  max-width:min(96vw, 1400px);
+  max-height:100%;
   object-fit:contain;
   filter:drop-shadow(0 30px 80px rgba(0,0,0,.45)) drop-shadow(0 0 40px rgba(201,169,108,.08));
   transform:translateZ(0);
   image-rendering:auto;
 }
 
-/* Sticky hint pill — communicates "scroll continues the animation" */
+/* Sticky hint pill — communicates "scroll continues the animation".
+   Fixed-positioned so it always sits at the bottom of the viewport
+   while the section is pinned, regardless of internal layout. */
 .pokomo-hint{
-  position:absolute;
+  position:fixed;
   left:50%;
-  bottom:96px;
+  bottom:72px;
   transform:translateX(-50%);
   display:inline-flex;
   align-items:center;
   gap:14px;
   padding:14px 26px;
-  background:rgba(232, 220, 196, 0.05);
-  border:1px solid var(--gold-line, rgba(201,169,108,.22));
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
+  background:rgba(26, 22, 18, 0.72);
+  border:1px solid var(--gold-line, rgba(201,169,108,.28));
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
   border-radius:999px;
   color:var(--cream, #e8dcc4);
   font-family:var(--font-body, 'Manrope', sans-serif);
   font-size:.66rem;
   letter-spacing:.28em;
   text-transform:uppercase;
-  z-index:4;
+  z-index:50;
   pointer-events:none;
-  transition:opacity .5s ease, transform .5s ease;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .35s ease, transform .35s ease, visibility 0s linear .35s;
   will-change:opacity, transform;
+}
+.pokomo-hint.is-visible{
+  opacity:1;
+  visibility:visible;
+  transition:opacity .35s ease, transform .35s ease, visibility 0s linear 0s;
 }
 .pokomo-hint-arrow{
   display:inline-block;
@@ -1979,6 +1992,8 @@ body.modal-open{ overflow:hidden }
 }
 
 .pokomo-progress-row{
+  flex:0 0 auto;
+  width:100%;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -1991,7 +2006,6 @@ body.modal-open{ overflow:hidden }
   opacity:.55;
   position:relative;
   z-index:3;
-  align-self:end;
 }
 .pokomo-counter{
   font-variant-numeric:tabular-nums;
@@ -2020,20 +2034,19 @@ body.modal-open{ overflow:hidden }
 }
 
 @media (max-width:760px){
-  .pokomo{ height:200vh }
-  .pokomo-sticky{ padding:56px 5vw 28px }
+  .pokomo{ height:340vh }
+  .pokomo-sticky{ padding:48px 5vw 26px }
   .pokomo-meta{ font-size:.54rem; letter-spacing:.22em }
   .pokomo-meta--tl, .pokomo-meta--tr{ top:14px }
-  .pokomo-text .section-title{ font-size:clamp(1.7rem, 8vw, 2.3rem) }
-  .pokomo-lede{ font-size:.86rem; max-width:90%; line-height:1.55 }
+  .pokomo-text .section-title{ font-size:clamp(1.6rem, 7vw, 2.1rem) }
+  .pokomo-lede{ font-size:.84rem; max-width:90%; line-height:1.55 }
   .pokomo-frame{
-    max-width:94vw;
-    max-height:58vh;
+    max-width:96vw;
   }
   .pokomo-hint{
-    bottom:72px;
+    bottom:54px;
     padding:11px 18px;
-    font-size:.55rem;
+    font-size:.54rem;
     letter-spacing:.22em;
     gap:10px;
   }

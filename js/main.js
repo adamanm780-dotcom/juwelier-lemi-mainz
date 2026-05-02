@@ -449,15 +449,19 @@
 
       if (fill) fill.style.transform = `scaleX(${p.toFixed(4)})`;
 
-      // Hide hint once we're 95%+ through the sequence
+      // Hint is visible only while section is actively pinned AND
+      // animation hasn't finished. Pinned = section.top <= 1 (slop)
+      // and section.bottom is below the viewport bottom.
+      const r = section.getBoundingClientRect();
+      const winHnow = window.innerHeight || document.documentElement.clientHeight;
+      const isPinned = r.top <= 1 && r.bottom > winHnow + 1;
       if (hint) {
-        if (p >= 0.95) hint.classList.add('is-done');
-        else hint.classList.remove('is-done');
+        if (isPinned && p < 0.95) hint.classList.add('is-visible');
+        else hint.classList.remove('is-visible');
       }
 
       // Keep ticking while in/near viewport, otherwise idle
-      const r = section.getBoundingClientRect();
-      const inView = r.bottom > -300 && r.top < (window.innerHeight + 300);
+      const inView = r.bottom > -300 && r.top < (winHnow + 300);
       if (inView) {
         requestAnimationFrame(tick);
       } else {
