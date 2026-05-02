@@ -341,7 +341,9 @@
     });
 
     // -------------------- Magnetic effect on key buttons -----------
-    const magneticTargets = $$('[data-modal-open], .btn-gold, .btn-bordered:not(.hz)');
+    // Hero-Hotzones (.hz) ausschließen — Translation würde den Hover-Strich
+    // gegen den statischen Bild-Text verschieben.
+    const magneticTargets = $$('[data-modal-open]:not(.hz), .btn-gold:not(.hz), .btn-bordered:not(.hz)');
     magneticTargets.forEach(btn => {
       let r;
       btn.addEventListener('mouseenter', () => { r = btn.getBoundingClientRect(); });

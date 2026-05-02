@@ -32,31 +32,44 @@
        JS recalculates them to the rendered stage on each resize so they stay aligned
        even when object-fit:cover scales the image differently than the container. -->
   <div class="hero-hotzones" aria-hidden="false">
-    <!-- Top bar -->
+    <!-- Top bar.
+         data-x/y/w/h = click-area in image %. style --lx/--ly = strich position
+         within the hotzone (% from left / % from bottom). Phone-Hotzone deckt
+         Icon + Nummer ab — Strich nur unter der Nummer (--lx größer als 50%). -->
     <a class="hz" href="tel:+4961316388710" aria-label="Anrufen 06131 638871"
-       data-x="64.5" data-y="3" data-w="13" data-h="6.5"></a>
+       data-x="64.5" data-y="3" data-w="13" data-h="6.5"
+       style="--lx:69%; --ly:14%"></a>
     <button class="hz" type="button" data-modal-open data-topic="Termin vereinbaren" aria-label="Termin vereinbaren"
-       data-x="78" data-y="3" data-w="18" data-h="6.5"></button>
+       data-x="78" data-y="3" data-w="18" data-h="6.5"
+       style="--lx:50%; --ly:14%"></button>
 
     <!-- Nav -->
     <a class="hz" href="#kollektion" aria-label="Kollektion"
-       data-x="23.5" data-y="12.5" data-w="9.5" data-h="5"></a>
+       data-x="23.5" data-y="12.5" data-w="9.5" data-h="5"
+       style="--lx:50%; --ly:14%"></a>
     <a class="hz" href="#trauringe" aria-label="Trauringe"
-       data-x="33.5" data-y="12.5" data-w="9" data-h="5"></a>
+       data-x="33.5" data-y="12.5" data-w="9" data-h="5"
+       style="--lx:50%; --ly:14%"></a>
     <a class="hz" href="#schmuck" aria-label="Schmuck"
-       data-x="43" data-y="12.5" data-w="8" data-h="5"></a>
+       data-x="43" data-y="12.5" data-w="8" data-h="5"
+       style="--lx:50%; --ly:14%"></a>
     <a class="hz" href="#service" aria-label="Service"
-       data-x="51.5" data-y="12.5" data-w="8" data-h="5"></a>
+       data-x="51.5" data-y="12.5" data-w="8" data-h="5"
+       style="--lx:50%; --ly:14%"></a>
     <a class="hz" href="#atelier" aria-label="Über uns"
-       data-x="60" data-y="12.5" data-w="9" data-h="5"></a>
+       data-x="60" data-y="12.5" data-w="9" data-h="5"
+       style="--lx:50%; --ly:14%"></a>
     <a class="hz" href="#kontakt" aria-label="Kontakt"
-       data-x="69.5" data-y="12.5" data-w="8" data-h="5"></a>
+       data-x="69.5" data-y="12.5" data-w="8" data-h="5"
+       style="--lx:50%; --ly:14%"></a>
 
     <!-- Hero CTAs -->
     <button class="hz" type="button" data-modal-open data-topic="Termin vereinbaren" aria-label="Termin vereinbaren"
-       data-x="5" data-y="67" data-w="17" data-h="6.5"></button>
+       data-x="5" data-y="67" data-w="17" data-h="6.5"
+       style="--lx:50%; --ly:13%"></button>
     <a class="hz" href="#kollektion" aria-label="Unsere Kollektion"
-       data-x="23.5" data-y="67" data-w="14" data-h="6.5"></a>
+       data-x="23.5" data-y="67" data-w="14" data-h="6.5"
+       style="--lx:50%; --ly:13%"></a>
   </div>
  </div>
 </section>
