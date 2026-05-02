@@ -344,20 +344,23 @@ ul{ list-style:none }
   pointer-events:auto;
   display:block;
 }
-/* Hover-Indikator = dünner Gold-Strich UNTER dem Text — kein Kasten mehr */
+/* Hover-Indikator = kurzer Gold-Strich, fix-zentriert am unteren Rand
+   der Hotzone. Fixed width (28px) so er bei jedem Text gleich wirkt
+   und nie versetzt aussieht egal wie breit/schmal das Wort ist. */
 .hz::after{
   content:""; position:absolute;
-  left:18%; right:18%;
-  bottom:14%;
+  left:50%;
+  bottom:18%;
+  width:28px;
   height:1.5px;
   background:var(--gold);
-  transform:scaleX(0);
+  transform:translateX(-50%) scaleX(0);
   transform-origin:center;
   transition:transform .4s var(--ease);
-  box-shadow:0 0 10px rgba(201,169,108,.55);
+  box-shadow:0 0 10px rgba(201,169,108,.6);
   pointer-events:none;
 }
-.hz:hover::after{ transform:scaleX(1) }
+.hz:hover::after{ transform:translateX(-50%) scaleX(1) }
 .hz:focus-visible{
   outline:2px solid var(--gold);
   outline-offset:2px;
