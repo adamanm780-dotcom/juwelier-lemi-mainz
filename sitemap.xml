@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.lemi-juwelier.de/</loc>
+    <lastmod>2026-05-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.lemi-juwelier.de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lemi-juwelier.de/" />
+    <image:image>
+      <image:loc>https://www.lemi-juwelier.de/img/hero.jpg</image:loc>
+      <image:title>Juwelier Lemi · Luxusuhren in der Römerpassage Mainz</image:title>
+      <image:caption>Editorial Hero-Aufnahme der Luxusuhren-Auslage bei Juwelier Lemi in der Römerpassage Mainz.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.lemi-juwelier.de/img/atelier.jpg</image:loc>
+      <image:title>Goldschmiede-Atelier Juwelier Lemi · Kamer und Mirzal Dündar</image:title>
+      <image:caption>Goldschmiedemeister Kamer Dündar mit Sohn Mirzal im Atelier in Mainz.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.lemi-juwelier.de/img/rings.jpg</image:loc>
+      <image:title>Trauringe-Auswahl Juwelier Lemi Mainz</image:title>
+      <image:caption>Über 1.500 Trauringe vor Ort — von klassisch-zeitlos bis zeitgenössisch.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.lemi-juwelier.de/img/feature-1.jpg</image:loc>
+      <image:title>Luxusuhren-Kollektion · Rolex, Omega, IWC</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.lemi-juwelier.de/img/feature-2.jpg</image:loc>
+      <image:title>Schmuck-Kollektion · 22-Karat-Gold, Solitäre, Statement-Stücke</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.lemi-juwelier.de/impressum.html</loc>
+    <lastmod>2026-05-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.lemi-juwelier.de/datenschutz.html</loc>
+    <lastmod>2026-05-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
