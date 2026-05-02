@@ -331,38 +331,29 @@ ul{ list-style:none }
   width:100%; height:auto;
   user-select:none;
   -webkit-user-drag:none;
-  /* subtle breathing — barely perceptible, gives the hero life */
   transform-origin:center center;
-  animation:heroBreathe 24s ease-in-out infinite alternate;
-  will-change:transform;
+
+  /* Initial: leicht gezoomt + unscharf + transparent.
+     Animation fadet in, schärft + zoomt sanft auf Endposition.
+     Premium "comes into focus" Reveal — kein Curtain, kein hartes Edge. */
+  opacity:0;
+  filter:blur(14px);
+  transform:scale(1.06);
+  animation:
+    heroEnter 1.9s cubic-bezier(.16, 1, .3, 1) .15s both,
+    heroBreathe 24s ease-in-out 2.4s infinite alternate;
+  will-change:opacity, filter, transform;
+}
+@keyframes heroEnter{
+  to {
+    opacity:1;
+    filter:blur(0);
+    transform:scale(1);
+  }
 }
 @keyframes heroBreathe{
   from { transform:scale(1) }
   to   { transform:scale(1.022) }
-}
-
-/* =================================================================
-   HERO REVEAL CURTAINS · cover text regions on load, slide off sequentially
-   ================================================================= */
-.hero-curtain{
-  position:absolute;
-  left:0;
-  top:var(--y, 50%);
-  width:46%;        /* deckt linke Bildhälfte (Text-Region) */
-  height:var(--h, 8%);
-  background:linear-gradient(90deg,
-    rgba(18, 12, 8, 1) 0%,
-    rgba(18, 12, 8, .96) 60%,
-    rgba(18, 12, 8, .85) 80%,
-    rgba(18, 12, 8, 0) 100%);
-  z-index:4;
-  pointer-events:none;
-  animation:curtainOff 1.1s cubic-bezier(.45, 0, .15, 1) var(--d, 0s) both;
-  will-change:transform;
-}
-@keyframes curtainOff{
-  from { transform:translateX(0) }
-  to   { transform:translateX(-115%) }
 }
 
 /* =================================================================
